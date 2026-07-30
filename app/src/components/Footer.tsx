@@ -25,7 +25,7 @@ function Footer() {
             Instagram
           </a>
           <a
-            href=""
+            href={socialLinks.github}
             target="_blank"
             rel="noreferrer"
             className="hover:-translate-y-0.5 hover:scale-105 transition-all"
@@ -33,7 +33,7 @@ function Footer() {
             GitHub
           </a>
           <a
-            href={socialLinks.github}
+            href={socialLinks.linkedin}
             target="_blank"
             rel="noreferrer"
             className="hover:-translate-y-0.5 hover:scale-105 transition-all"
