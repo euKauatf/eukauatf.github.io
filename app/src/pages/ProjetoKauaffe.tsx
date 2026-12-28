@@ -18,10 +18,10 @@ export default function ProjetoKauaffe() {
     <article>
       <TopoProjeto
         nome="Kauaffè"
-        resumo="Autoatendimento para cafeteria: o cliente pede da mesa, e o painel controla pedidos e estoque."
+        resumo="Autoatendimento para cafeteria: o cliente pede da mesa e acompanha o preparo, e a cozinha recebe a comanda na hora."
         imagem={{
           src: cardapio,
-          alt: "Cardápio do Kauaffè, com busca, filtros, um café com poucas unidades e outro esgotado",
+          alt: "Cardápio do Kauaffè, com um café acabando, outro esgotado e a comanda ao lado",
           largura: 1100,
           altura: 688,
         }}
@@ -40,19 +40,26 @@ export default function ProjetoKauaffe() {
           <div className="max-w-[40rem]">
             <TituloSecao>Pedir sem sair da mesa</TituloSecao>
             <p className="mt-5 text-lg leading-relaxed">
-              O Kauaffè é uma cafeteria fictícia. O cliente abre o cardápio, monta o
-              pedido e informa o número da mesa. Não precisa de conta, e o pagamento é
-              feito com o garçom.
+              O Kauaffè é uma cafeteria fictícia. O cliente abre o cardápio pelo QR Code
+              da mesa, monta a comanda e acompanha o preparo. Não precisa de conta, e o
+              pagamento é feito com o garçom.
             </p>
             <p className="mt-4 text-lg leading-relaxed">
-              Do outro lado, a conta de administrador abre um painel com os pedidos e o
-              estoque.
+              Do outro lado, a cozinha recebe a comanda na hora e muda a situação do
+              pedido com um toque. O painel tem uma{" "}
+              <a
+                href="https://kauaffe.vercel.app/painel/demonstracao"
+                className="font-semibold"
+              >
+                <span className="traco traco-fixo">demonstração sem login</span>
+              </a>
+              .
             </p>
           </div>
           <Ficha
             itens={[
               ["Minha parte", "Projeto individual"],
-              ["Período", "Publicado em junho de 2026"],
+              ["Período", "Publicado em junho de 2026 e refeito em dezembro"],
               ["Tecnologias", "React, TypeScript, Tailwind CSS, Firebase"],
             ]}
           />
@@ -63,8 +70,8 @@ export default function ProjetoKauaffe() {
         <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
           <TituloSecao>Do cardápio ao painel</TituloSecao>
           <p className="mt-5 mb-10 max-w-[40rem] text-lg leading-relaxed">
-            Monte um pedido e confirme. Ele aparece no painel, e o estoque diminui. O café
-            que acaba sai de venda até alguém repor.
+            Monte um pedido e envie. Ele aparece na cozinha, e o estoque diminui. O café que
+            acaba sai de venda até alguém repor.
           </p>
           <DemoPedido />
         </div>
@@ -76,19 +83,23 @@ export default function ProjetoKauaffe() {
             <TituloSecao>O que eu fiz</TituloSecao>
             <ul className="mt-6 grid gap-5 text-lg leading-relaxed">
               <li>
-                <strong>O cardápio,</strong> com busca, filtros e aviso de estoque baixo.
+                <strong>O cardápio ao vivo,</strong> com busca, filtros, preço e estoque que
+                mudam sem recarregar a página.
               </li>
               <li>
-                <strong>O carrinho,</strong> que respeita o estoque e continua cheio depois
-                de recarregar a página.
+                <strong>A comanda,</strong> que avisa quando um café acaba ou muda de preço e
+                continua lá depois de recarregar.
               </li>
               <li>
-                <strong>O login com Google,</strong> que mostra o histórico para o cliente
-                e o painel para o administrador.
+                <strong>O acompanhamento,</strong> do pedido recebido até a entrega na mesa.
               </li>
               <li>
-                <strong>O painel,</strong> para mudar a situação dos pedidos e corrigir o
-                estoque.
+                <strong>O painel,</strong> com os pedidos da cozinha, o estoque e a
+                demonstração.
+              </li>
+              <li>
+                <strong>As regras do banco,</strong> que conferem preço, total e estoque de
+                cada pedido e impedem um cliente de ver os pedidos dos outros.
               </li>
             </ul>
             <p className="mt-6 text-lg leading-relaxed text-canela">
@@ -101,17 +112,20 @@ export default function ProjetoKauaffe() {
               width={560}
               height={1180}
               loading="lazy"
-              alt="Fim do pedido no celular, com o número da mesa e a forma de pagamento"
+              alt="Acompanhamento no celular: o pedido está a caminho da mesa 7"
               className="block h-auto w-full"
             />
           </div>
         </section>
 
-        <FimProjeto titulo="O que eu faria diferente">
+        <FimProjeto titulo="O que mudou na segunda versão">
           <p>
-            O estoque é descontado com o número que estava na tela do cliente. Se duas
-            mesas pedirem o último café juntas, as duas conseguem. Hoje eu usaria uma
-            transação do Firestore, que confere o estoque na hora de gravar.
+            Na primeira, o estoque era descontado com o número que estava na tela do
+            cliente. Se duas mesas pedissem o último café juntas, as duas conseguiam.
+          </p>
+          <p className="mt-4">
+            Agora, uma transação do Firestore confere o estoque na hora de gravar o pedido.
+            Só uma mesa leva o último café, e a outra é avisada.
           </p>
         </FimProjeto>
       </div>

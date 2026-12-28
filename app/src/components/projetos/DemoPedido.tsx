@@ -9,9 +9,10 @@ const vazio = cafes.map(() => 0);
 const cheio = cafes.map((cafe) => cafe.inicial);
 
 const situacoes = [
-  { nome: "pendente", acao: "Mandar para a mesa", cor: "bg-[#fef3c6] text-[#6b3a06]" },
-  { nome: "a caminho", acao: "Finalizar pedido", cor: "bg-[#dbeafe] text-[#1c398e]" },
-  { nome: "entregue", acao: "Entregue", cor: "bg-[#d0fae5] text-[#065f46]" },
+  { nome: "Recebido", acao: "Começar preparo", papel: "bg-[#ffe48f]" },
+  { nome: "Em preparo", acao: "Saiu para a mesa", papel: "bg-white" },
+  { nome: "A caminho", acao: "Marcar entregue", papel: "bg-white" },
+  { nome: "Entregue", acao: "Entregue", papel: "bg-white" },
 ];
 
 interface Pedido {
@@ -25,12 +26,12 @@ const reais = (valor: number) =>
   valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
 function textoEstoque(estoque: number) {
-  if (estoque === 0) return "Esgotado";
+  if (estoque === 0) return "Acabou por hoje";
   return estoque <= 3 ? `Só ${estoque} no estoque` : `${estoque} no estoque`;
 }
 
 const estiloQuantidade =
-  "botao size-11 rounded-lg bg-[#461901] text-xl font-bold text-white hover:bg-[#6b2c06] aria-disabled:opacity-35";
+  "botao size-11 rounded-full bg-[#1c3d95] text-xl font-bold text-white hover:bg-[#10245c] aria-disabled:opacity-35";
 
 export function DemoPedido() {
   const [estoque, setEstoque] = useState(cheio);
@@ -71,20 +72,20 @@ export function DemoPedido() {
 
   return (
     <div>
-      <div className="grid overflow-hidden rounded-xl bg-white text-[#292524] lg:grid-cols-2">
+      <div className="grid overflow-hidden rounded-xl bg-[#f3f6fb] text-[#17223f] lg:grid-cols-2">
         <div className="flex flex-col p-5 sm:p-8">
           <h3 className="flex min-h-11 items-center text-lg font-bold">O cliente, na mesa 5</h3>
           <ul>
             {cafes.map(({ nome, preco }, i) => (
               <li
                 key={nome}
-                className="flex items-center justify-between gap-4 border-b border-[#e7e5e4] py-4"
+                className="flex items-center justify-between gap-4 border-b-2 border-[#1c3d95]/20 py-4"
               >
                 <div>
                   <p className="font-semibold">{nome}</p>
-                  <p className="mt-0.5 text-[#57534e]">
+                  <p className="mt-0.5 text-[#4d5875]">
                     {reais(preco)}
-                    <span className={`block ${estoque[i] <= 3 ? "text-[#b91c1c]" : ""}`}>
+                    <span className={`block ${estoque[i] <= 3 ? "text-[#a3231b]" : ""}`}>
                       {textoEstoque(estoque[i])}
                     </span>
                   </p>
@@ -121,43 +122,39 @@ export function DemoPedido() {
               type="button"
               aria-disabled={total === 0}
               onClick={confirmar}
-              className="botao min-h-12 rounded-lg bg-[#461901] px-6 font-semibold text-white hover:bg-[#6b2c06] aria-disabled:opacity-60"
+              className="botao min-h-12 rounded-full bg-[#1c3d95] px-6 font-semibold text-white hover:bg-[#10245c] aria-disabled:opacity-60"
             >
-              Confirmar pedido
+              Enviar para a cozinha
             </button>
           </div>
         </div>
 
-        <div className="min-h-104 bg-[#fdf6df] p-5 sm:p-8">
+        <div className="min-h-104 bg-[#d5dff2] p-5 sm:p-8">
           <div className="flex min-h-11 flex-wrap items-center justify-between gap-3">
-            <h3 className="text-lg font-bold">O painel da cafeteria</h3>
+            <h3 className="text-lg font-bold">A cozinha</h3>
             <button
               type="button"
               aria-disabled={estoque.every((n, i) => n === cheio[i])}
               onClick={() => setEstoque(cheio)}
-              className="botao min-h-11 rounded-lg bg-white px-4 font-semibold hover:bg-[#fef3c6] aria-disabled:opacity-60"
+              className="botao min-h-11 rounded-full bg-white px-5 font-semibold text-[#1c3d95] hover:bg-[#f3f6fb] aria-disabled:opacity-60"
             >
               Repor estoque
             </button>
           </div>
           <div aria-live="polite">
             {pedidos.length === 0 ? (
-              <p className="mt-4 text-[#57534e]">Nenhum pedido ainda.</p>
+              <p className="mt-4">Nenhum pedido ainda.</p>
             ) : (
               <ul className="mt-4 grid gap-4">
                 {pedidos.map(({ numero, itens, total: valor, situacao }) => (
-                  <li key={numero} className="chega rounded-lg bg-white p-5">
+                  <li key={numero} className={`chega p-5 ${situacoes[situacao].papel}`}>
                     <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                       <p className="text-lg font-bold">
                         Mesa 5 <span className="sr-only">, pedido {numero}</span>
                       </p>
-                      <p
-                        className={`rounded-md px-2.5 py-1 font-semibold ${situacoes[situacao].cor}`}
-                      >
-                        {situacoes[situacao].nome}
-                      </p>
+                      <p className="font-semibold">{situacoes[situacao].nome}</p>
                     </div>
-                    <ul className="mt-2 leading-relaxed text-[#57534e]">
+                    <ul className="mt-2 leading-relaxed">
                       {itens.map((item) => (
                         <li key={item}>{item}</li>
                       ))}
@@ -168,7 +165,7 @@ export function DemoPedido() {
                         type="button"
                         aria-disabled={situacao === situacoes.length - 1}
                         onClick={() => avancar(numero)}
-                        className="botao min-h-11 rounded-lg bg-[#461901] px-4 font-semibold text-white hover:bg-[#6b2c06] aria-disabled:bg-[#e7e5e4] aria-disabled:text-[#44403c]"
+                        className="botao min-h-11 rounded-full bg-[#1c3d95] px-5 font-semibold text-white hover:bg-[#10245c] aria-disabled:bg-[#d5dff2] aria-disabled:text-[#17223f]"
                       >
                         {situacoes[situacao].acao}
                       </button>

@@ -72,7 +72,7 @@ export const paginas = {
   "/projetos/kauaffe": {
     titulo: "Kauaffè, projeto de Kauã Fernandes",
     descricao:
-      "Autoatendimento para cafeteria, com cardápio, carrinho e painel de pedidos e estoque. Projeto individual em React, TypeScript e Firebase.",
+      "Autoatendimento para cafeteria, com cardápio ao vivo, comanda, acompanhamento do pedido e painel da cozinha. Projeto individual em React, TypeScript e Firebase.",
     previa: "kauaffe.jpg",
     previaAlt: "Cardápio do Kauaffè",
   },

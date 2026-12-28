@@ -88,12 +88,12 @@ export const outros: Projeto[] = [
   {
     nome: "Kauaffè",
     resumo:
-      "Autoatendimento para cafeteria: o cliente pede da mesa, e o painel controla pedidos e estoque.",
+      "Autoatendimento para cafeteria: o cliente pede da mesa e acompanha o preparo, e a cozinha recebe a comanda na hora.",
     papel: "Projeto individual.",
     tecnologias: "React, TypeScript, Firebase",
     imagem: {
       src: kauaffe,
-      alt: "Cardápio do Kauaffè, com um café esgotado",
+      alt: "Cardápio do Kauaffè, com um café esgotado e a comanda ao lado",
       largura: 1100,
       altura: 688,
       cena: "kauaffe",

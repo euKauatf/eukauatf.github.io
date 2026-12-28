@@ -7,8 +7,9 @@ import volumes from "@/assets/images/cenas/otaviano-volumes.webp";
 import sigmeAviso from "@/assets/images/cenas/sigme-aviso.webp";
 import sigmeBotoes from "@/assets/images/cenas/sigme-botoes.webp";
 import sigmeConfirmar from "@/assets/images/cenas/sigme-confirmar.webp";
-import kauaffeAviso from "@/assets/images/cenas/kauaffe-aviso.webp";
-import kauaffeContador from "@/assets/images/cenas/kauaffe-contador.webp";
+import kauaffeComanda from "@/assets/images/cenas/kauaffe-comanda.webp";
+import kauaffeItem1 from "@/assets/images/cenas/kauaffe-item1.webp";
+import kauaffeItem2 from "@/assets/images/cenas/kauaffe-item2.webp";
 import kauaffePedido from "@/assets/images/cenas/kauaffe-pedido.webp";
 import estugramCodigo from "@/assets/images/cenas/estugram-codigo.webp";
 import estugramResultado from "@/assets/images/cenas/estugram-resultado.webp";
@@ -138,33 +139,34 @@ export const cenas: Record<NomeCena, Cena> = {
   kauaffe: {
     duracao: 5000,
     recortes: [
+      { imagem: kauaffeItem1, area: [0.35, 0.1, 0.1625, 0.5525], de: 800, ate: 3000 },
+      { imagem: kauaffeItem2, area: [0.5125, 0.1, 0.1625, 0.5525], de: 1450, ate: 3000 },
       {
-        imagem: kauaffeContador,
-        area: [0.9313, 0.005, 0.0531, 0.085],
+        imagem: kauaffeComanda,
+        area: [0.7016, 0, 0.2844, 1],
         quadros: 2,
-        trocas: [[1620, 1]],
-        de: 950,
-        ate: 3200,
-      },
-      {
-        imagem: kauaffeAviso,
-        area: [0.7656, 0.9125, 0.2297, 0.0775],
-        quadros: 2,
-        trocas: [[1620, 1]],
-        de: 950,
+        trocas: [[1450, 1]],
+        de: 800,
         ate: 3000,
       },
-      { imagem: kauaffePedido, area: [0, 0, 1, 1], de: 2850, ate: 5000 },
+      {
+        imagem: kauaffePedido,
+        area: [0, 0, 1, 1],
+        quadros: 2,
+        trocas: [[3900, 1]],
+        de: 2600,
+        ate: 5000,
+      },
     ],
     ponteiro: [
-      { x: 0.2062, y: 0.7394, chega: 750, clica: 880, sai: 1000 },
-      { x: 0.45, y: 0.7394, chega: 1400, clica: 1540, sai: 1750 },
-      { x: 0.9578, y: 0.0475, chega: 2600, clica: 2760, sai: 3000 },
+      { x: 0.3921, y: 0.6221, chega: 600, clica: 740, sai: 880 },
+      { x: 0.5546, y: 0.6221, chega: 1250, clica: 1390, sai: 1550 },
+      { x: 0.8438, y: 0.6963, chega: 2300, clica: 2460, sai: 2750 },
     ],
     planos: [
-      { x: 0.33, y: 0.6, zoom: 1.7, chega: 600, sai: 1750 },
-      { x: 0.5, y: 0.5, zoom: 1, chega: 2300, sai: 2950 },
-      { x: 0.85, y: 0.2, zoom: 2, chega: 3500, sai: 4600 },
+      { x: 0.48, y: 0.45, zoom: 1.7, chega: 500, sai: 1550 },
+      { x: 0.84, y: 0.52, zoom: 1.7, chega: 2100, sai: 2600 },
+      { x: 0.33, y: 0.4, zoom: 1.5, chega: 3300, sai: 4600 },
     ],
   },
 };
