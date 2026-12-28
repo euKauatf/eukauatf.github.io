@@ -1,6 +1,11 @@
 export function Xicara({ className }: { className?: string }) {
   return (
-    <svg viewBox="612 104 144 164" className={className} aria-hidden="true">
+    <svg
+      viewBox="612 104 144 164"
+      // O vapor sobe um pouco além da borda
+      className={`overflow-visible ${className ?? ""}`}
+      aria-hidden="true"
+    >
       <g
         fill="none"
         stroke="var(--color-balcao)"

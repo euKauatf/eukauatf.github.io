@@ -19,6 +19,7 @@ Meu portfólio, com os projetos que fiz para problemas do dia a dia. O tema de c
 - **Início:** projetos, sobre mim e contato.
 - **Projetos:** uma página para cada um, com o problema, a minha parte e uma demonstração que funciona no navegador.
 - **Contato:** e-mail, telefone, redes e formulário.
+- **Como fiz este site:** a simulação do café, a velocidade e a acessibilidade, com demonstrações.
 - **Página não encontrada:** alguém derrubou o café.
 
 ## Rodar no computador

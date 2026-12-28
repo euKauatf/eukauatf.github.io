@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { destaques, outros, type Projeto } from "../../data/projetos";
 import { Pesquisa } from "../cafe/Pesquisa";
 import { TituloComGrao } from "../TituloComGrao";
@@ -127,6 +128,13 @@ export function ListaProjetos() {
           API de login e progresso
         </a>{" "}
         do meu site de estudos, em ASP.NET Core.
+        </p>
+        <p className="mt-4 text-canela">
+          Este site também é um projeto:{" "}
+          <Link className="font-semibold text-cafe underline underline-offset-4" to="/como-fiz">
+            veja como fiz
+          </Link>
+          .
         </p>
       </div>
     </section>

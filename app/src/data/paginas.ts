@@ -28,6 +28,12 @@ export const paginas = {
       "Fale com Kauã Fernandes sobre vagas de estágio ou júnior e projetos freelance: e-mail, telefone, LinkedIn e formulário.",
     ...inicio,
   },
+  "/como-fiz": {
+    titulo: "Como fiz este site, por Kauã Fernandes",
+    descricao:
+      "Os bastidores do portfólio de Kauã Fernandes: a simulação do café, a velocidade e a acessibilidade, com demonstrações para mexer.",
+    ...inicio,
+  },
   "/projetos/otaviano-transportes": {
     titulo: "Otaviano Transportes, projeto de Kauã Fernandes",
     descricao:

@@ -1,6 +1,7 @@
 import { createBrowserRouter } from "react-router-dom";
 import { Layout } from "../components/Layout";
 import Home from "../pages/Main";
+import ComoFiz from "../pages/ComoFiz";
 import Contato from "../pages/Contato";
 import NotFound from "../pages/NotFound";
 import ProjetoConexa from "../pages/ProjetoConexa";
@@ -20,6 +21,7 @@ export const router = createBrowserRouter([
       { path: "/projetos/estugram", element: <ProjetoEstugram /> },
       { path: "/projetos/kauaffe", element: <ProjetoKauaffe /> },
       { path: "/contato", element: <Contato /> },
+      { path: "/como-fiz", element: <ComoFiz /> },
       { path: "*", element: <NotFound /> },
     ],
   },
