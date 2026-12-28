@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Grao } from "./cafe/Grao";
 import { LinkSecao } from "./LinkSecao";
 
@@ -8,10 +8,12 @@ const estiloLink = "flex min-h-11 items-center font-medium";
 export function Cabecalho() {
   const [aberto, setAberto] = useState(false);
   const fechar = () => setAberto(false);
+  // No início, o café com leite passa por trás do menu
+  const transparente = useLocation().pathname === "/" && !aberto;
 
   return (
     <header
-      className="relative z-20 bg-creme"
+      className={`relative z-20 transition-colors duration-200 ${transparente ? "bg-creme/0" : "bg-creme"}`}
       onKeyDown={(evento) => evento.key === "Escape" && fechar()}
     >
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between px-5 sm:px-8">

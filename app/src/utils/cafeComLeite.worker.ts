@@ -64,7 +64,7 @@ void main() {
 
 /** Veios em três tons chapados, no mesmo traço dos desenhos do site. */
 const PINTAR = `${COMUM}
-uniform sampler2D desvio; uniform float topo;
+uniform sampler2D desvio;
 float faixa(float nivel, float c, float l) { return smoothstep(nivel - l, nivel + l, c); }
 void main() {
   vec2 q = uv * vec2(aspecto, 1.) + texture(desvio, uv).xy;
@@ -74,9 +74,9 @@ void main() {
     + .06 * sin(q.x * 8.7 + q.y * 6.1);
   float c = .5 + .5 * sin(n * 9.4);
   float l = fwidth(c) + .004;
-  // Atrás do texto e junto ao menu, os veios ficam mais finos e claros
+  // Atrás do texto, os veios ficam mais finos e claros
   float lado = aspecto > 1. ? smoothstep(.28, .62, uv.x) : .35;
-  c *= mix(.80, 1., lado) * smoothstep(0., topo, 1. - uv.y);
+  c *= mix(.80, 1., lado);
   vec3 tom = mix(vec3(.961, .894, .827), vec3(.945, .859, .773), faixa(.56, c, l));
   tom = mix(tom, vec3(.922, .812, .702), faixa(.80, c, l));
   tom = mix(tom, vec3(.890, .757, .627), faixa(.95, c, l));
@@ -229,8 +229,7 @@ function servir({ tela, largura, altura, escala, parado }: Servir) {
     noPar(transportar, velocidade, { velocidade: velocidade.ler, campo: velocidade.ler }, { perda: 1.1, arrasta: 0 });
     noPar(transportar, desvio, { velocidade: velocidade.ler, campo: desvio.ler }, { perda: 0.16, arrasta: 1 });
   };
-  const desenhar = () =>
-    passar(pintar, null, { desvio: desvio.ler }, { topo: Math.min(0.3, 90 / altura) });
+  const desenhar = () => passar(pintar, null, { desvio: desvio.ler });
 
   // A primeira mexida acontece sozinha, em espiral
   const DURACAO = 1.8;

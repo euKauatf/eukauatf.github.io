@@ -11,7 +11,8 @@ import { LinkProjeto } from "./projetos/LinkProjeto";
 
 export function Abertura() {
   return (
-    <section className="relative overflow-clip bg-creme">
+    // Sobe por trás do cabeçalho (4,25rem), para o fundo chegar ao topo
+    <section className="relative -mt-17 overflow-clip bg-creme pt-17">
       <CafeComLeite />
       <div className="relative mx-auto grid max-w-7xl gap-x-10 px-5 sm:px-8 lg:min-h-150 lg:grid-cols-[5fr_7fr]">
         <div className="pb-12 lg:self-center lg:py-16">

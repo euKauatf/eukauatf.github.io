@@ -45,12 +45,14 @@ function servir(recipiente: HTMLElement) {
   worker.onerror = parar;
   if (parado) return parar;
 
-  // O mouse é a colher
+  // O mouse é a colher, também em cima do menu
   let ultimo: { ponto: Ponto; quando: number } | undefined;
-  recipiente.parentElement?.addEventListener(
+  addEventListener(
     "pointermove",
     ({ clientX, clientY, timeStamp }) => {
+      if (!visivel) return;
       const { left, bottom, height } = recipiente.getBoundingClientRect();
+      if (clientY > bottom) return;
       const ponto: Ponto = [(clientX - left) / height, (bottom - clientY) / height];
       if (ultimo && timeStamp - ultimo.quando < 120) {
         const forca = 0.12 / Math.max((timeStamp - ultimo.quando) / 1000, 0.008);
