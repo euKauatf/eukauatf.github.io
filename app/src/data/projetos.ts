@@ -34,7 +34,7 @@ export const destaques: Projeto[] = [
     nome: "SIGME",
     resumo:
       "Inscrições, sorteio de vagas e presença por QR Code no evento acadêmico do IFRJ. Antes, a comissão sorteava as vagas à mão.",
-    papel: "Fiz o front-end. Projeto final do curso técnico, em um time de três pessoas.",
+    papel: "Fiz o front-end. Projeto final do curso técnico, com seis pessoas na equipe e três no código.",
     tecnologias: "React, TypeScript, Laravel, PostgreSQL",
     imagem: {
       src: sigme,

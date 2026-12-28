@@ -46,7 +46,7 @@ export default function ProjetoSigme() {
           <Ficha
             itens={[
               ["Minha parte", "Front-end"],
-              ["Equipe", "Três pessoas"],
+              ["Equipe", "Seis pessoas, três no código"],
               ["Período", "Junho a novembro de 2025"],
               ["Tecnologias", "React, TypeScript, Tailwind CSS, Laravel, PostgreSQL"],
             ]}
