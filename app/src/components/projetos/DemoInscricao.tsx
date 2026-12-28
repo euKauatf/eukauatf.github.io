@@ -1,24 +1,38 @@
 import { useRef, useState } from "react";
+import type { Texto } from "../../data/paginas";
+import { useIdioma } from "../../hooks/useIdioma";
 
 type Situacao = "livre" | "pendente" | "contemplado";
 type Filtro = "todos" | "pendente" | "contemplado";
 
-const atividades = [
-  { nome: "Oficina de fotografia", horario: "Terça, 13:00", local: "Sala 4" },
-  { nome: "Oficina de robótica", horario: "Terça, 13:00", local: "Laboratório 2" },
-  { nome: "Palestra sobre energia solar", horario: "Quinta, 15:00", local: "Auditório" },
+const atividades: { nome: Texto; horario: Texto; local: Texto }[] = [
+  {
+    nome: ["Oficina de fotografia", "Photography workshop"],
+    horario: ["Terça, 13:00", "Tuesday, 1 pm"],
+    local: ["Sala 4", "Room 4"],
+  },
+  {
+    nome: ["Oficina de robótica", "Robotics workshop"],
+    horario: ["Terça, 13:00", "Tuesday, 1 pm"],
+    local: ["Laboratório 2", "Lab 2"],
+  },
+  {
+    nome: ["Palestra sobre energia solar", "Talk on solar energy"],
+    horario: ["Quinta, 15:00", "Thursday, 3 pm"],
+    local: ["Auditório", "Auditorium"],
+  },
 ];
 
-const filtros: { valor: Filtro; texto: string }[] = [
-  { valor: "todos", texto: "Todos" },
-  { valor: "pendente", texto: "Pendentes" },
-  { valor: "contemplado", texto: "Selecionados" },
+const filtros: { valor: Filtro; texto: Texto }[] = [
+  { valor: "todos", texto: ["Todos", "All"] },
+  { valor: "pendente", texto: ["Pendentes", "Pending"] },
+  { valor: "contemplado", texto: ["Selecionados", "Selected"] },
 ];
 
-const aparencia: Record<Situacao, { rotulo: string; acao: string }> = {
-  livre: { rotulo: "", acao: "Participar" },
-  pendente: { rotulo: "Pendente", acao: "Sair do sorteio" },
-  contemplado: { rotulo: "Contemplado", acao: "Sair do evento" },
+const aparencia: Record<Situacao, { rotulo?: Texto; acao: Texto }> = {
+  livre: { acao: ["Participar", "Join"] },
+  pendente: { rotulo: ["Pendente", "Pending"], acao: ["Sair do sorteio", "Leave the draw"] },
+  contemplado: { rotulo: ["Contemplado", "Selected"], acao: ["Sair do evento", "Leave the event"] },
 };
 
 const inicio: Situacao[] = ["livre", "livre", "livre"];
@@ -26,30 +40,37 @@ const inicio: Situacao[] = ["livre", "livre", "livre"];
 /** Versão simplificada: uma vaga por horário, na ordem da lista. */
 function sortear(situacoes: Situacao[]) {
   const ocupados = new Set(
-    atividades.filter((_, i) => situacoes[i] === "contemplado").map((a) => a.horario),
+    atividades.filter((_, i) => situacoes[i] === "contemplado").map((a) => a.horario[0]),
   );
 
   return situacoes.map((situacao, i): Situacao => {
     if (situacao !== "pendente") return situacao;
-    if (ocupados.has(atividades[i].horario)) return "livre";
-    ocupados.add(atividades[i].horario);
+    if (ocupados.has(atividades[i].horario[0])) return "livre";
+    ocupados.add(atividades[i].horario[0]);
     return "contemplado";
   });
 }
 
 export function DemoInscricao() {
+  const { t } = useIdioma();
   const [situacoes, setSituacoes] = useState(inicio);
   const [filtro, setFiltro] = useState<Filtro>("todos");
-  const [aviso, setAviso] = useState("Escolha as atividades e faça o sorteio.");
+  const [aviso, setAviso] = useState(
+    t("Escolha as atividades e faça o sorteio.", "Choose your activities and run the draw."),
+  );
   const filtroAtivo = useRef<HTMLButtonElement>(null);
 
   function alternar(indice: number) {
     const entrou = situacoes[indice] === "livre";
+    const nome = t(...atividades[indice].nome);
     setSituacoes(situacoes.map((s, i) => (i === indice ? (entrou ? "pendente" : "livre") : s)));
     setAviso(
       entrou
-        ? `Inscrição feita em ${atividades[indice].nome}. Aguarde o sorteio.`
-        : `Você saiu de ${atividades[indice].nome}.`,
+        ? t(
+            `Inscrição feita em ${nome}. Aguarde o sorteio.`,
+            `You signed up for: ${nome}. Wait for the draw.`,
+          )
+        : t(`Você saiu de ${nome}.`, `You left: ${nome}.`),
     );
     // A linha some da lista filtrada, então o foco volta para o filtro.
     if (filtro !== "todos") filtroAtivo.current?.focus();
@@ -57,7 +78,9 @@ export function DemoInscricao() {
 
   function fazerSorteio() {
     if (!situacoes.includes("pendente")) {
-      setAviso("Inscreva-se em uma atividade antes do sorteio.");
+      setAviso(
+        t("Inscreva-se em uma atividade antes do sorteio.", "Join an activity before the draw."),
+      );
       return;
     }
 
@@ -67,19 +90,34 @@ export function DemoInscricao() {
     setFiltro("todos");
     setAviso(
       perdida === -1
-        ? "Sorteio feito. Você conseguiu vaga em tudo o que escolheu."
-        : `Sorteio feito. ${atividades[perdida].nome} ficou de fora, porque você já tem vaga no mesmo horário.`,
+        ? t(
+            "Sorteio feito. Você conseguiu vaga em tudo o que escolheu.",
+            "Draw complete. You got a spot in everything you chose.",
+          )
+        : t(
+            `Sorteio feito. ${atividades[perdida].nome[0]} ficou de fora, porque você já tem vaga no mesmo horário.`,
+            `Draw complete. ${atividades[perdida].nome[1]} was left out, because you already have a spot at the same time.`,
+          ),
     );
   }
 
   const visiveis = atividades
-    .map((atividade, indice) => ({ ...atividade, indice, situacao: situacoes[indice] }))
+    .map(({ nome, horario, local }, indice) => ({
+      nome: t(...nome),
+      quando: `${t(...horario)}, ${t(...local)}`,
+      indice,
+      situacao: situacoes[indice],
+    }))
     .filter(({ situacao }) => filtro === "todos" || situacao === filtro);
 
   return (
     <div>
       <div className="dia rounded-xl bg-white p-5 text-[#1f2937] sm:p-8">
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar atividades">
+        <div
+          className="flex flex-wrap gap-2"
+          role="group"
+          aria-label={t("Filtrar atividades", "Filter activities")}
+        >
           {filtros.map(({ valor, texto }) => (
             <button
               key={valor}
@@ -89,13 +127,13 @@ export function DemoInscricao() {
               onClick={() => setFiltro(valor)}
               className="botao min-h-11 rounded-lg bg-[#ecfdf5] px-4 font-semibold text-[#065f46] aria-pressed:bg-[#047857] aria-pressed:text-white"
             >
-              {texto}
+              {t(...texto)}
             </button>
           ))}
         </div>
 
         <ul className="mt-6 min-h-60">
-          {visiveis.map(({ nome, horario, local, indice, situacao }) => {
+          {visiveis.map(({ nome, quando, indice, situacao }) => {
             const { rotulo, acao } = aparencia[situacao];
             return (
               <li
@@ -104,14 +142,12 @@ export function DemoInscricao() {
               >
                 <div>
                   <h3 className="text-lg font-bold text-[#065f46]">{nome}</h3>
-                  <p>
-                    {horario}, {local}
-                  </p>
+                  <p>{quando}</p>
                 </div>
                 <p className={rotulo ? "font-semibold" : "hidden sm:block"}>
                   {rotulo && (
-                    <span key={rotulo} className="valor-novo -mx-1 rounded px-1">
-                      {rotulo}
+                    <span key={rotulo[0]} className="valor-novo -mx-1 rounded px-1">
+                      {t(...rotulo)}
                     </span>
                   )}
                 </p>
@@ -122,14 +158,16 @@ export function DemoInscricao() {
                     situacao === "livre" ? "bg-[#047857] text-white" : "text-[#065f46]"
                   }`}
                 >
-                  {acao}
+                  {t(...acao)}
                   <span className="sr-only">: {nome}</span>
                 </button>
               </li>
             );
           })}
           {visiveis.length === 0 && (
-            <li className="py-10 text-center">Nenhuma atividade aqui por enquanto.</li>
+            <li className="py-10 text-center">
+              {t("Nenhuma atividade aqui por enquanto.", "No activities here for now.")}
+            </li>
           )}
         </ul>
 
@@ -139,7 +177,7 @@ export function DemoInscricao() {
             onClick={fazerSorteio}
             className="botao min-h-12 shrink-0 rounded-lg bg-[#1f2937] px-6 font-semibold text-white"
           >
-            Fazer o sorteio
+            {t("Fazer o sorteio", "Run the draw")}
           </button>
           <p role="status" className="min-h-12 content-center">
             {aviso}
@@ -147,7 +185,10 @@ export function DemoInscricao() {
         </div>
       </div>
       <p className="mt-4 text-canela">
-        Demonstração com atividades de exemplo e sorteio simulado. Nada é enviado.
+        {t(
+          "Demonstração com atividades de exemplo e sorteio simulado. Nada é enviado.",
+          "Demo with sample activities and a simulated draw. Nothing is sent.",
+        )}
       </p>
     </div>
   );

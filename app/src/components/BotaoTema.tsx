@@ -1,16 +1,22 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { acompanharTema, aoMudarTema, temaAtual, trocarTema } from "../utils/tema";
+import { useIdioma } from "../hooks/useIdioma";
 
 export function BotaoTema({ className = "" }: { className?: string }) {
+  const { t } = useIdioma();
   const escuro = useSyncExternalStore(aoMudarTema, temaAtual) === "escuro";
   useEffect(acompanharTema, []);
 
   return (
     <button
       type="button"
-      aria-label="Modo escuro"
+      aria-label={t("Modo escuro", "Dark mode")}
       aria-pressed={escuro}
-      title={escuro ? "Mudar para o modo claro" : "Mudar para o modo escuro"}
+      title={
+        escuro
+          ? t("Mudar para o modo claro", "Switch to light mode")
+          : t("Mudar para o modo escuro", "Switch to dark mode")
+      }
       onClick={(evento) => trocarTema(evento.currentTarget)}
       className={`botao grid size-11 place-items-center rounded-full ${className}`}
     >

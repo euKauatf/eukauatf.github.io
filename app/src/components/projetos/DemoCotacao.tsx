@@ -1,12 +1,18 @@
 import { useId, useState } from "react";
+import type { Texto } from "../../data/paginas";
+import { useIdioma } from "../../hooks/useIdioma";
 import { mascararCep, mascararPeso, mascararValor } from "../../utils/mascaras";
 
-const campos = [
-  { nome: "origem", rotulo: "CEP de origem", mascara: mascararCep },
-  { nome: "destino", rotulo: "CEP de destino", mascara: mascararCep },
-  { nome: "peso", rotulo: "Peso total, em kg", mascara: mascararPeso },
-  { nome: "valor", rotulo: "Valor da nota, em R$", mascara: mascararValor },
-] as const;
+const campos: {
+  nome: keyof typeof exemplo;
+  rotulo: Texto;
+  mascara: (valor: string) => string;
+}[] = [
+  { nome: "origem", rotulo: ["CEP de origem", "Origin postal code"], mascara: mascararCep },
+  { nome: "destino", rotulo: ["CEP de destino", "Destination postal code"], mascara: mascararCep },
+  { nome: "peso", rotulo: ["Peso total, em kg", "Total weight, in kg"], mascara: mascararPeso },
+  { nome: "valor", rotulo: ["Valor da nota, em R$", "Invoice value, in R$"], mascara: mascararValor },
+];
 
 const exemplo = {
   origem: "01001-000",
@@ -17,13 +23,14 @@ const exemplo = {
 
 /** O pedido digitado aparece no modelo de e-mail que a equipe recebe. */
 export function DemoCotacao() {
+  const { t } = useIdioma();
   const id = useId();
   const [pedido, setPedido] = useState(exemplo);
 
   const linhas = [
-    ["Origem/Destino:", `${pedido.origem || "…"} ➔ ${pedido.destino || "…"}`],
-    ["Peso Total:", `${pedido.peso || "…"} kg`],
-    ["Valor NF:", `R$ ${pedido.valor || "…"}`],
+    [t("Origem/Destino:", "From/To:"), `${pedido.origem || "…"} ➔ ${pedido.destino || "…"}`],
+    [t("Peso Total:", "Total weight:"), `${pedido.peso || "…"} kg`],
+    [t("Valor NF:", "Invoice value:"), `R$ ${pedido.valor || "…"}`],
   ];
 
   return (
@@ -33,7 +40,7 @@ export function DemoCotacao() {
           {campos.map(({ nome, rotulo, mascara }) => (
             <div key={nome}>
               <label htmlFor={`${id}-${nome}`} className="font-semibold">
-                {rotulo}
+                {t(...rotulo)}
               </label>
               <input
                 id={`${id}-${nome}`}
@@ -49,7 +56,10 @@ export function DemoCotacao() {
           ))}
         </div>
         <p className="mt-5 text-canela">
-          Demonstração com dados de exemplo. Nada é enviado.
+          {t(
+            "Demonstração com dados de exemplo. Nada é enviado.",
+            "Demo with sample data. Nothing is sent.",
+          )}
         </p>
       </div>
 
@@ -58,11 +68,13 @@ export function DemoCotacao() {
           <div className="bg-[#1e293b] px-5 py-6 text-center">
             <p className="text-lg font-bold text-white">Otaviano Transportes</p>
             <p className="mx-auto mt-3 w-fit rounded-full bg-[#90a1b9] px-4 py-1 text-sm font-bold text-[#1e293b]">
-              Cotação Padrão
+              {t("Cotação Padrão", "Standard quote")}
             </p>
           </div>
           <div className="p-5 sm:p-8">
-            <p className="font-bold text-[#56657a]">Informações da Carga</p>
+            <p className="font-bold text-[#56657a]">
+              {t("Informações da Carga", "Shipment details")}
+            </p>
             <dl className="mt-3 rounded-lg bg-[#f8fafc]">
               {linhas.map(([rotulo, valor]) => (
                 <div
@@ -79,7 +91,10 @@ export function DemoCotacao() {
           </div>
         </div>
         <figcaption className="mt-3 text-canela">
-          Trecho do modelo de e-mail feito para a equipe
+          {t(
+            "Trecho do modelo de e-mail feito para a equipe",
+            "Part of the email template built for the team, translated from Portuguese",
+          )}
         </figcaption>
       </figure>
     </div>

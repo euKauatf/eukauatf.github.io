@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { criarCorrida } from "../../utils/corrida";
 import type { RecadoDaCorrida } from "../../utils/corrida.worker";
+import { useIdioma } from "../../hooks/useIdioma";
 
 const DURACAO = 3600;
 const ESPERA = 1000;
@@ -23,10 +24,11 @@ function travar(ms: number) {
   while (performance.now() < fim);
 }
 
-const segundos = (ms: number) =>
-  `${(ms / 1000).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} s`;
+const segundos = (ms: number, codigo: string) =>
+  `${(ms / 1000).toLocaleString(codigo, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} s`;
 
 export function DemoWorker() {
+  const { t, codigo } = useIdioma();
   const naPagina = useRef<HTMLDivElement>(null);
   const noWorker = useRef<HTMLDivElement>(null);
   const corridas = useRef<Correr[]>([]);
@@ -80,8 +82,8 @@ export function DemoWorker() {
   }
 
   const pistas = [
-    { nome: "Na página", ref: naPagina },
-    { nome: "No Web Worker", ref: noWorker },
+    { nome: t("Na página", "On the page"), ref: naPagina },
+    { nome: t("No Web Worker", "In the Web Worker"), ref: noWorker },
   ];
 
   return (
@@ -94,7 +96,8 @@ export function DemoWorker() {
             <p className="mt-3 min-h-7 text-canela">
               {pausas?.[i] !== undefined && (
                 <>
-                  Maior pausa: <strong className="text-cafe">{segundos(pausas[i])}</strong>
+                  {t("Maior pausa:", "Longest pause:")}{" "}
+                  <strong className="text-cafe">{segundos(pausas[i], codigo)}</strong>
                 </>
               )}
             </p>
@@ -108,12 +111,18 @@ export function DemoWorker() {
           onClick={comparar}
           className="botao min-h-12 rounded-lg bg-cafe px-6 font-semibold text-papel hover:bg-canela aria-disabled:opacity-70"
         >
-          Travar a página por 1 segundo
+          {t("Travar a página por 1 segundo", "Freeze the page for 1 second")}
         </button>
         <p aria-live="polite" className="text-canela">
-          {correndo && "Olhe os dois grãos."}
-          {pausas && pausas.length > 1 && "Só o grão da página parou."}
-          {pausas?.length === 1 && "Este navegador não desenha em um Worker."}
+          {correndo && t("Olhe os dois grãos.", "Watch both beans.")}
+          {pausas && pausas.length > 1 && t(
+            "Só o grão da página parou.",
+            "Only the bean on the page stopped.",
+          )}
+          {pausas?.length === 1 && t(
+            "Este navegador não desenha em um Worker.",
+            "This browser can't draw in a Worker.",
+          )}
         </p>
       </div>
     </div>

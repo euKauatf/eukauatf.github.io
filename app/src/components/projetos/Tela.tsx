@@ -1,12 +1,13 @@
 import { lazy, Suspense, useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import type { NomeCena } from "../../data/cenas";
+import type { Rota } from "../../data/paginas";
 import { LinkProjeto } from "./LinkProjeto";
 
 const Cena = lazy(() => import("./Cena"));
 const INCLINACAO = 7;
 
 interface Props {
-  para: string;
+  rota: Rota;
   /** Uso gravado do projeto, que toca por cima da tela parada. */
   cena?: NomeCena;
   className: string;
@@ -14,7 +15,7 @@ interface Props {
 }
 
 /** A tela de um projeto: inclina com o mouse e mostra o projeto em uso. */
-export function Tela({ para, cena, className, children }: Props) {
+export function Tela({ rota, cena, className, children }: Props) {
   const tela = useRef<HTMLDivElement>(null);
   const [apareceu, setApareceu] = useState(false);
 
@@ -44,7 +45,7 @@ export function Tela({ para, cena, className, children }: Props) {
 
   return (
     // O link com texto, ao lado, já atende o teclado; este é a área grande para o mouse
-    <LinkProjeto para={para} tabIndex={-1} className="block" onPointerMove={inclinar} onPointerLeave={endireitar}>
+    <LinkProjeto rota={rota} tabIndex={-1} className="block" onPointerMove={inclinar} onPointerLeave={endireitar}>
       <div ref={tela} className={`inclina overflow-hidden ${className}`}>
         <div data-tela className="relative overflow-hidden">
           <div className="afasta">

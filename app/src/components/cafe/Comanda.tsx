@@ -1,4 +1,6 @@
 import { useLayoutEffect, useRef, type ReactNode } from "react";
+import { opcaoMarcada } from "../../data/pedidos";
+import { useIdioma } from "../../hooks/useIdioma";
 import { Grao } from "./Grao";
 
 export interface Anotado {
@@ -23,6 +25,7 @@ const PRIMEIRO = 84; // quanto sai do papel no primeiro item, em px
 
 /** O pedido saindo da impressora. Quando o papel cresce, a parte nova desce aos trancos. */
 export function Comanda({ anotado, enviada }: { anotado: Anotado; enviada: boolean }) {
+  const { t } = useIdioma();
   const papel = useRef<HTMLDivElement>(null);
   const altura = useRef(0);
   const { pedido, prazo, nome, email, mensagem } = anotado;
@@ -58,20 +61,23 @@ export function Comanda({ anotado, enviada }: { anotado: Anotado; enviada: boole
           <div className="dia papel-picotado bg-comanda px-5 pt-9 pb-9 text-cafe">
             <h3 className="flex items-center gap-2.5 text-xl font-bold tracking-tight">
               <Grao className="h-6 w-auto" />
-              Sua comanda
+              {t("Sua comanda", "Your order")}
             </h3>
             {vazia ? (
               <p className="mt-3 pb-1 leading-relaxed text-canela">
-                O que você marcar e escrever sai impresso aqui.
+                {t(
+                  "O que você marcar e escrever sai impresso aqui.",
+                  "What you choose and write gets printed here.",
+                )}
               </p>
             ) : (
               <dl className="mt-4 leading-relaxed">
-                {pedido && <Item rotulo="Pedido">{pedido}</Item>}
-                {prazo && <Item rotulo="Para quando">{prazo}</Item>}
-                {nome && <Item rotulo="Nome">{nome}</Item>}
-                {email && <Item rotulo="E-mail">{email}</Item>}
+                {pedido && <Item rotulo={t("Pedido", "Order")}>{t(...opcaoMarcada(pedido))}</Item>}
+                {prazo && <Item rotulo={t("Para quando", "By when")}>{t(...opcaoMarcada(prazo))}</Item>}
+                {nome && <Item rotulo={t("Nome", "Name")}>{nome}</Item>}
+                {email && <Item rotulo={t("E-mail", "Email")}>{email}</Item>}
                 {mensagem && (
-                  <Item rotulo="Mensagem">
+                  <Item rotulo={t("Mensagem", "Message")}>
                     <span className="line-clamp-6">{mensagem}</span>
                   </Item>
                 )}
@@ -79,7 +85,7 @@ export function Comanda({ anotado, enviada }: { anotado: Anotado; enviada: boole
             )}
             {enviada && (
               <p className="carimbo mt-2 ml-auto w-fit -rotate-6 rounded-lg border-3 border-folha px-4 py-1.5 text-xl font-bold text-folha">
-                Enviada
+                {t("Enviada", "Sent")}
               </p>
             )}
           </div>

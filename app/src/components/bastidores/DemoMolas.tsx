@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { encherTanque, type OpcoesDoTanque, type Tanque } from "../../utils/tanque";
+import { useIdioma } from "../../hooks/useIdioma";
 
 const INICIAL: OpcoesDoTanque = { tensao: 700, retorno: 22, atrito: 2, porDentro: true };
 
@@ -34,6 +35,7 @@ function Regua({
 }
 
 export function DemoMolas() {
+  const { t } = useIdioma();
   const tela = useRef<HTMLCanvasElement>(null);
   const tanque = useRef<Tanque>(null);
   const [opcoes, setOpcoes] = useState(INICIAL);
@@ -71,14 +73,21 @@ export function DemoMolas() {
       <canvas
         ref={tela}
         role="img"
-        aria-label="Tanque de café com a superfície dividida em colunas. Um grão que cai faz uma onda se espalhar."
+        aria-label={t(
+          "Tanque de café com a superfície dividida em colunas. Um grão que cai faz uma onda se espalhar.",
+          "Tank of coffee with its surface split into columns. A falling bean makes a wave spread out.",
+        )}
         className="block h-64 w-full touch-pan-y sm:h-80 lg:h-full lg:min-h-96"
       />
       <div className="grid content-start gap-6 p-5 sm:p-8">
-        <div className="flex flex-wrap gap-2" role="group" aria-label="O que mostrar">
+        <div
+          className="flex flex-wrap gap-2"
+          role="group"
+          aria-label={t("O que mostrar", "What to show")}
+        >
           {[
-            { nome: "Por dentro", porDentro: true },
-            { nome: "Só o café", porDentro: false },
+            { nome: t("Por dentro", "Inside view"), porDentro: true },
+            { nome: t("Só o café", "Just the coffee"), porDentro: false },
           ].map(({ nome, porDentro }) => (
             <button
               key={nome}
@@ -92,8 +101,8 @@ export function DemoMolas() {
           ))}
         </div>
         <Regua
-          rotulo="Força das molas"
-          pontas={["Onda lenta", "Onda rápida"]}
+          rotulo={t("Força das molas", "Spring strength")}
+          pontas={[t("Onda lenta", "Slow wave"), t("Onda rápida", "Fast wave")]}
           min={100}
           max={2500}
           step={50}
@@ -101,8 +110,8 @@ export function DemoMolas() {
           onChange={(tensao) => mudar({ tensao })}
         />
         <Regua
-          rotulo="Atrito"
-          pontas={["Café ralo", "Café grosso"]}
+          rotulo={t("Atrito", "Friction")}
+          pontas={[t("Café ralo", "Thin coffee"), t("Café grosso", "Thick coffee")]}
           min={1}
           max={9}
           step={0.5}
@@ -114,7 +123,7 @@ export function DemoMolas() {
           onClick={() => tanque.current?.jogarGrao()}
           className="botao min-h-12 rounded-lg bg-cafe px-6 font-semibold text-papel hover:bg-canela sm:justify-self-start"
         >
-          Jogar um grão
+          {t("Jogar um grão", "Drop a bean")}
         </button>
       </div>
     </div>

@@ -1,4 +1,6 @@
 import { useId, useRef, useState, type FormEvent } from "react";
+import type { Texto } from "../../data/paginas";
+import { useIdioma } from "../../hooks/useIdioma";
 import { conferirSenha, gerarHash } from "../../utils/senhas";
 
 const LIMITE = 10;
@@ -8,10 +10,13 @@ const SENHA = "cafe-coado";
 // Gerado pela própria API para a senha acima: dotnet run -- --hash "cafe-coado"
 const SALVO = "210000.fTBWkRvPr0NC0KKRYVkqwA==.OlM3bjS/dWpCpHLTiAqoVrQbxkKpC83k0/sheq3VJP4=";
 
-const respostas = {
-  200: "Entrou. A conta deu o mesmo resultado.",
-  401: "Login ou senha incorretos.",
-  429: "Muitas tentativas. Espere um minuto e tente de novo.",
+const respostas: Record<200 | 401 | 429, Texto> = {
+  200: ["Entrou. A conta deu o mesmo resultado.", "Logged in. The calculation gave the same result."],
+  401: ["Login ou senha incorretos.", "Wrong login or password."],
+  429: [
+    "Muitas tentativas. Espere um minuto e tente de novo.",
+    "Too many attempts. Wait a minute and try again.",
+  ],
 };
 
 const campo = "mt-2 h-12 w-full rounded-lg border-2 border-balcao bg-papel px-4 text-lg";
@@ -19,6 +24,7 @@ const botao = "botao min-h-12 shrink-0 rounded-lg bg-cafe px-6 font-semibold tex
 
 /** Guarda e confere uma senha do mesmo jeito que a API em C#. */
 export function DemoSenha() {
+  const { t, codigo: lingua } = useIdioma();
   const id = useId();
   const [senha, setSenha] = useState(SENHA);
   const [salvo, setSalvo] = useState(SALVO);
@@ -45,9 +51,9 @@ export function DemoSenha() {
 
   const [voltas, sal, resultado] = salvo.split(".");
   const partes = [
-    ["Voltas da conta", Number(voltas).toLocaleString("pt-BR")],
-    ["Sal sorteado", sal],
-    ["Resultado", resultado],
+    [t("Voltas da conta", "Calculation rounds"), Number(voltas).toLocaleString(lingua)],
+    [t("Sal sorteado", "Random salt"), sal],
+    [t("Resultado", "Result"), resultado],
   ];
 
   return (
@@ -56,7 +62,7 @@ export function DemoSenha() {
         <div className="grid gap-8">
           <form onSubmit={guardar}>
             <label htmlFor={`${id}-senha`} className="font-semibold">
-              Invente uma senha
+              {t("Invente uma senha", "Make up a password")}
             </label>
             <div className="flex flex-wrap items-end gap-3 sm:flex-nowrap">
               <input
@@ -69,13 +75,13 @@ export function DemoSenha() {
                 onChange={(evento) => setSenha(evento.target.value)}
                 className={campo}
               />
-              <button className={botao}>Guardar</button>
+              <button className={botao}>{t("Guardar", "Save")}</button>
             </div>
           </form>
 
           <form onSubmit={entrar}>
             <label htmlFor={`${id}-tentativa`} className="font-semibold">
-              Agora tente entrar com ela
+              {t("Agora tente entrar com ela", "Now try to log in with it")}
             </label>
             <div className="flex flex-wrap items-end gap-3 sm:flex-nowrap">
               <input
@@ -88,16 +94,18 @@ export function DemoSenha() {
                 onChange={(evento) => setTentativa(evento.target.value)}
                 className={campo}
               />
-              <button className={botao}>Entrar</button>
+              <button className={botao}>{t("Entrar", "Log in")}</button>
             </div>
             <div className="mt-4 min-h-21 rounded-lg bg-papel px-4 py-3" aria-live="polite">
-              <p className="text-canela">Resposta da API</p>
+              <p className="text-canela">{t("Resposta da API", "API response")}</p>
               {resposta ? (
                 <p key={resposta.vez} className="valor-novo mt-0.5 font-semibold">
-                  {resposta.codigo}: {respostas[resposta.codigo]}
+                  {resposta.codigo}: {t(...respostas[resposta.codigo])}
                 </p>
               ) : (
-                <p className="mt-0.5">Ninguém tentou entrar ainda.</p>
+                <p className="mt-0.5">
+                  {t("Ninguém tentou entrar ainda.", "No one has tried to log in yet.")}
+                </p>
               )}
             </div>
           </form>
@@ -105,7 +113,7 @@ export function DemoSenha() {
 
         <div className="dia overflow-hidden rounded-xl border border-[#dcdce6] bg-white text-[#1d1d1b]">
           <h3 className="bg-[#3b4cca] px-5 py-4 text-lg font-bold text-white sm:px-8">
-            O que fica no banco
+            {t("O que fica no banco", "What goes into the database")}
           </h3>
           <dl className="grid gap-4 p-5 sm:px-8 sm:py-6">
             {partes.map(([rotulo, valor]) => (
@@ -120,7 +128,10 @@ export function DemoSenha() {
         </div>
       </div>
       <p className="mt-5 text-canela">
-        A conta roda no seu navegador e nada é enviado. Mesmo assim, não use uma senha sua.
+        {t(
+          "A conta roda no seu navegador e nada é enviado. Mesmo assim, não use uma senha sua.",
+          "The calculation runs in your browser and nothing is sent. Even so, don’t use one of your own passwords.",
+        )}
       </p>
     </div>
   );

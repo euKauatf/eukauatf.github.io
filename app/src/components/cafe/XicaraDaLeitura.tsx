@@ -1,5 +1,8 @@
+import { useIdioma } from "../../hooks/useIdioma";
+
 /** Volta ao topo. Enche conforme a página é lida e, no fim, solta vapor. */
 export function XicaraDaLeitura() {
+  const { t } = useIdioma();
   function subir() {
     const semMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
     scrollTo({ top: 0, behavior: semMovimento ? "instant" : "smooth" });
@@ -10,8 +13,8 @@ export function XicaraDaLeitura() {
     <button
       type="button"
       onClick={subir}
-      aria-label="Voltar ao topo"
-      title="Voltar ao topo"
+      aria-label={t("Voltar ao topo", "Back to top")}
+      title={t("Voltar ao topo", "Back to top")}
       className="xicara-da-leitura fixed right-3 bottom-3 z-10 size-13 rounded-full border-2 border-cafe bg-papel lg:right-5 lg:bottom-5 lg:size-15"
     >
       <svg viewBox="0 0 48 48" className="block size-full" aria-hidden="true">

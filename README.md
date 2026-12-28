@@ -10,7 +10,7 @@ Portfólio - Kauã's Caffè
 
 Meu portfólio, com os projetos que fiz para problemas do dia a dia. O tema de cafeteria continua aqui: a xícara, o balcão e o grão no logo.
 
-**No ar:** [eukauatf.github.io](https://eukauatf.github.io)
+**No ar:** [eukauatf.github.io](https://eukauatf.github.io), em português, e [eukauatf.github.io/en](https://eukauatf.github.io/en), em inglês.
 
 <img alt="Prévia do portfólio: nome, tela de um projeto e uma xícara de café no balcão" src="app/public/previa/inicio.jpg">
 
@@ -56,7 +56,9 @@ app/
     └── utils/
 ```
 
-Para criar uma página nova, adicione a rota em `src/routes/router.tsx` e o título, a descrição e a imagem em `src/data/paginas.ts`.
+Para criar uma página nova, adicione a tela em `src/routes/router.tsx` e os endereços, o título, a descrição e a imagem em `src/data/paginas.ts`.
+
+Os textos ficam nas duas línguas, lado a lado: `t("Ver projetos", "See projects")`. A língua vem do endereço, e quem escolhe é o `src/hooks/useIdioma.ts`.
 
 ## Contato
 

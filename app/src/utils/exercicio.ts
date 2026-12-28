@@ -1,3 +1,9 @@
+/** O que vai para o worker: o corpo da função e a língua do exercício. */
+export interface Enunciado {
+  corpo: string;
+  ingles: boolean;
+}
+
 export interface Resultado {
   nome: string;
   esperado: string;

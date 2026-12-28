@@ -1,12 +1,14 @@
 import { useState, type FormEvent } from "react";
 import { contatos } from "../data/contatos";
+import type { Texto } from "../data/paginas";
 import { pedidos, prazos } from "../data/pedidos";
+import { useIdioma } from "../hooks/useIdioma";
 import { Comanda, type Anotado } from "./cafe/Comanda";
 
 const ENDERECO = "https://formspree.io/f/xkoadjlw";
 
 type Campo = "name" | "email" | "message";
-type Erros = Partial<Record<Campo, string>>;
+type Erros = Partial<Record<Campo, Texto>>;
 
 const VAZIO: Anotado = { pedido: "", prazo: "", nome: "", email: "", mensagem: "" };
 const SEM_PEDIDO = "Outro assunto";
@@ -24,30 +26,44 @@ function ler(dados: FormData): Anotado {
 
 function conferir({ pedido, nome, email, mensagem }: Anotado): Erros {
   const erros: Erros = {};
-  if (!nome) erros.name = "Escreva o seu nome.";
-  if (!email) erros.email = "Escreva o seu e-mail para eu poder responder.";
+  if (!nome) erros.name = ["Escreva o seu nome.", "Write your name."];
+  if (!email)
+    erros.email = [
+      "Escreva o seu e-mail para eu poder responder.",
+      "Write your email so I can reply.",
+    ];
   else if (!/^\S+@\S+\.\S+$/.test(email))
-    erros.email = "Confira o e-mail. O formato é nome@exemplo.com.";
-  if (!mensagem && !pedido) erros.message = "Marque do que você precisa ou escreva a mensagem.";
-  else if (!mensagem && pedido === SEM_PEDIDO) erros.message = "Escreva a mensagem.";
+    erros.email = [
+      "Confira o e-mail. O formato é nome@exemplo.com.",
+      "Check the email. The format is name@example.com.",
+    ];
+  if (!mensagem && !pedido)
+    erros.message = [
+      "Marque do que você precisa ou escreva a mensagem.",
+      "Choose what you need or write a message.",
+    ];
+  else if (!mensagem && pedido === SEM_PEDIDO)
+    erros.message = ["Escreva a mensagem.", "Write the message."];
   return erros;
 }
 
 const estiloCampo =
   "mt-2 block w-full rounded-lg border-2 border-balcao bg-campo px-4 py-3 text-lg aria-invalid:border-terracota";
 
-function Escolha({ legenda, nome, opcoes }: { legenda: string; nome: string; opcoes: string[] }) {
+function Escolha({ legenda, nome, opcoes }: { legenda: string; nome: string; opcoes: Texto[] }) {
+  const { t } = useIdioma();
+
   return (
     <fieldset>
       <legend className="font-semibold">{legenda}</legend>
       <div className="mt-3 flex flex-wrap gap-2.5">
         {opcoes.map((opcao) => (
           <label
-            key={opcao}
+            key={opcao[0]}
             className="botao flex min-h-11 cursor-pointer items-center rounded-lg border-2 border-balcao bg-campo px-4 font-medium has-checked:border-cafe has-checked:bg-cafe has-checked:text-papel has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-terracota"
           >
-            <input type="radio" name={nome} value={opcao} className="sr-only" />
-            {opcao}
+            <input type="radio" name={nome} value={opcao[0]} className="sr-only" />
+            {t(...opcao)}
           </label>
         ))}
       </div>
@@ -57,6 +73,7 @@ function Escolha({ legenda, nome, opcoes }: { legenda: string; nome: string; opc
 
 /** O pedido vai sendo montado no formulário e sai impresso na comanda ao lado. */
 export function FormularioContato() {
+  const { t, ingles } = useIdioma();
   const [erros, setErros] = useState<Erros>({});
   const [envio, setEnvio] = useState<"parado" | "enviando" | "enviado" | "falhou">("parado");
   const [anotado, setAnotado] = useState(VAZIO);
@@ -86,7 +103,8 @@ export function FormularioContato() {
       return;
     }
 
-    dados.set("_subject", `Portfólio: ${lido.pedido || "mensagem"}, de ${lido.nome}`);
+    const lingua = ingles ? " (em inglês)" : "";
+    dados.set("_subject", `Portfólio: ${lido.pedido || "mensagem"}, de ${lido.nome}${lingua}`);
     setEnvio("enviando");
     try {
       const resposta = await fetch(ENDERECO, {
@@ -112,15 +130,19 @@ export function FormularioContato() {
       [dica, erros[campo] && `erro-${campo}`].filter(Boolean).join(" ") || undefined,
     onChange: () => erros[campo] && setErros({ ...erros, [campo]: undefined }),
   });
-  const mostrarErro = (campo: Campo) =>
-    erros[campo] && (
-      <p id={`erro-${campo}`} className="mt-2 font-medium text-erro">
-        {erros[campo]}
-      </p>
+  const mostrarErro = (campo: Campo) => {
+    const erro = erros[campo];
+    return (
+      erro && (
+        <p id={`erro-${campo}`} className="mt-2 font-medium text-erro">
+          {t(...erro)}
+        </p>
+      )
     );
+  };
 
   const { pedido } = enviada ? VAZIO : anotado;
-  const dica = pedidos.find(({ nome }) => nome === pedido)?.dica;
+  const dica = pedidos.find(({ nome }) => nome[0] === pedido)?.dica;
 
   return (
     <form
@@ -130,21 +152,27 @@ export function FormularioContato() {
       className="grid gap-x-14 rounded-xl bg-papel p-5 sm:p-8 lg:grid-cols-[1fr_24rem] lg:grid-rows-[auto_1fr] lg:p-12"
     >
       <div>
-        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Monte o seu pedido</h2>
+        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+          {t("Monte o seu pedido", "Put your order together")}
+        </h2>
         <div className="mt-8 grid gap-7">
-          <Escolha legenda="Do que você precisa?" nome="pedido" opcoes={pedidos.map((p) => p.nome)} />
-          <Escolha legenda="Para quando?" nome="prazo" opcoes={prazos} />
+          <Escolha
+            legenda={t("Do que você precisa?", "What do you need?")}
+            nome="pedido"
+            opcoes={pedidos.map((p) => p.nome)}
+          />
+          <Escolha legenda={t("Para quando?", "By when?")} nome="prazo" opcoes={prazos} />
           <div className="grid gap-x-5 gap-y-7 sm:grid-cols-2">
             <div>
               <label htmlFor="name" className="font-semibold">
-                Nome
+                {t("Nome", "Name")}
               </label>
               <input type="text" autoComplete="name" {...ligar("name")} />
               {mostrarErro("name")}
             </div>
             <div>
               <label htmlFor="email" className="font-semibold">
-                E-mail
+                {t("E-mail", "Email")}
               </label>
               <input type="email" autoComplete="email" {...ligar("email")} />
               {mostrarErro("email")}
@@ -152,11 +180,12 @@ export function FormularioContato() {
           </div>
           <div>
             <label htmlFor="message" className="font-semibold">
-              Mensagem{pedido && pedido !== SEM_PEDIDO && " (opcional)"}
+              {t("Mensagem", "Message")}
+              {pedido && pedido !== SEM_PEDIDO && t(" (opcional)", " (optional)")}
             </label>
             {dica && (
               <p id="dica-message" className="mt-1 text-canela">
-                {dica}
+                {t(...dica)}
               </p>
             )}
             <textarea rows={5} {...ligar("message", dica && "dica-message")} />
@@ -175,17 +204,23 @@ export function FormularioContato() {
           aria-disabled={envio === "enviando"}
           className="botao min-h-12 w-full rounded-lg bg-cafe px-6 font-semibold text-papel hover:bg-canela aria-disabled:opacity-70 sm:w-auto"
         >
-          {envio === "enviando" ? "Enviando…" : "Enviar pedido"}
+          {envio === "enviando" ? t("Enviando…", "Sending…") : t("Enviar pedido", "Send order")}
         </button>
         <div aria-live="polite">
           {enviada && (
             <p className="chega mt-5 rounded-lg bg-folha p-4 font-medium text-papel">
-              Pedido enviado. A resposta vai para o e-mail que você informou.
+              {t(
+                "Pedido enviado. A resposta vai para o e-mail que você informou.",
+                "Order sent. The reply will go to the email you gave.",
+              )}
             </p>
           )}
           {envio === "falhou" && (
             <p className="chega mt-5 rounded-lg bg-erro-fundo p-4 leading-relaxed">
-              Não deu para enviar, mas o texto continua aqui. Tente de novo ou escreva para{" "}
+              {t(
+                "Não deu para enviar, mas o texto continua aqui. Tente de novo ou escreva para",
+                "It couldn't be sent, but your text is still here. Try again or write to",
+              )}{" "}
               <a href={`mailto:${contatos.email}`} className="font-semibold underline">
                 {contatos.email}
               </a>

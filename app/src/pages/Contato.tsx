@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import { FormularioContato } from "../components/FormularioContato";
 import { contatos } from "../data/contatos";
 import { usePagina } from "../hooks/usePagina";
+import { useIdioma } from "../hooks/useIdioma";
 
 function Linha({ rotulo, children }: { rotulo: string; children: ReactNode }) {
   return (
@@ -23,14 +24,15 @@ function LinkContato({ href, children }: { href: string; children: ReactNode }) 
 }
 
 function CopiarEmail() {
+  const { t } = useIdioma();
   const [aviso, setAviso] = useState("");
 
   async function copiar() {
     try {
       await navigator.clipboard.writeText(contatos.email);
-      setAviso("Copiado");
+      setAviso(t("Copiado", "Copied"));
     } catch {
-      setAviso("Não deu para copiar");
+      setAviso(t("Não deu para copiar", "Couldn't copy"));
     }
     setTimeout(() => setAviso(""), 3000);
   }
@@ -44,7 +46,8 @@ function CopiarEmail() {
       <span aria-live="polite">
         {aviso || (
           <>
-            Copiar<span className="sr-only"> e-mail</span>
+            {t("Copiar", "Copy")}
+            <span className="sr-only"> {t("e-mail", "email")}</span>
           </>
         )}
       </span>
@@ -54,29 +57,32 @@ function CopiarEmail() {
 
 export default function Contato() {
   usePagina("/contato");
+  const { t } = useIdioma();
 
   return (
     <div className="bg-creme">
       <div className="mx-auto max-w-7xl px-5 pt-10 pb-40 sm:px-8 lg:pt-16 lg:pb-52">
         <h1 className="text-[2.375rem] leading-[1.08] font-bold tracking-tight sm:text-5xl">
-          Fale comigo
+          {t("Fale comigo", "Get in touch")}
         </h1>
         <p className="mt-5 max-w-[34rem] text-lg leading-relaxed">
-          Procuro vaga de estágio ou júnior e também faço freelas. Monte o pedido aqui embaixo
-          ou use o contato que preferir.
+          {t(
+            "Procuro vaga de estágio ou júnior e também faço freelas. Monte o pedido aqui embaixo ou use o contato que preferir.",
+            "I'm looking for an internship or a junior position, and I also do freelance work. Put your order together below or use whichever contact you prefer.",
+          )}
         </p>
         <dl className="mt-10 mb-12 gap-x-14 border-b-2 border-balcao/25 lg:mb-16 lg:grid lg:grid-cols-2">
-          <Linha rotulo="E-mail">
+          <Linha rotulo={t("E-mail", "Email")}>
             <LinkContato href={`mailto:${contatos.email}`}>{contatos.email}</LinkContato>
             <CopiarEmail />
           </Linha>
-          <Linha rotulo="Telefone">
-            <LinkContato href={contatos.telefone.link}>{contatos.telefone.texto}</LinkContato>
+          <Linha rotulo={t("Telefone", "Phone")}>
+            <LinkContato href={contatos.telefone.link}>{t(...contatos.telefone.texto)}</LinkContato>
             <a
               href={contatos.whatsapp}
               className="botao flex min-h-11 items-center rounded-lg bg-papel px-4 text-base hover:bg-campo"
             >
-              Chamar no WhatsApp
+              {t("Chamar no WhatsApp", "Message on WhatsApp")}
             </a>
           </Linha>
           <Linha rotulo="LinkedIn">
@@ -88,7 +94,7 @@ export default function Contato() {
           <Linha rotulo="Instagram">
             <LinkContato href={contatos.instagram}>@kauatf_</LinkContato>
           </Linha>
-          <Linha rotulo="Cidade">{contatos.cidade}</Linha>
+          <Linha rotulo={t("Cidade", "City")}>{t(...contatos.cidade)}</Linha>
         </dl>
         <FormularioContato />
       </div>

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useIdioma } from "../../hooks/useIdioma";
 import { Onda } from "../cafe/Onda";
 import { LinkSecao } from "../LinkSecao";
 
@@ -19,6 +20,8 @@ export function TopoProjeto({
   proporcao,
   children,
 }: TopoProps) {
+  const { t } = useIdioma();
+
   return (
     <header className="relative bg-creme">
       <div className="mx-auto max-w-7xl px-5 pt-6 pb-14 sm:px-8 lg:pb-20">
@@ -26,7 +29,7 @@ export function TopoProjeto({
           secao="projetos"
           className="inline-flex min-h-11 items-center font-medium"
         >
-          <span className="traco traco-fixo">Voltar aos projetos</span>
+          <span className="traco traco-fixo">{t("Voltar aos projetos", "Back to projects")}</span>
         </LinkSecao>
 
         <div className="mt-6 grid gap-x-14 gap-y-10 lg:grid-cols-[5fr_7fr] lg:items-center">
@@ -106,6 +109,8 @@ export function FaixaCreme({ children }: { children: ReactNode }) {
 }
 
 export function FimProjeto({ titulo, children }: { titulo: string; children: ReactNode }) {
+  const { t } = useIdioma();
+
   return (
     <section className="max-w-[40rem] pb-44 lg:pb-60">
       <TituloSecao>{titulo}</TituloSecao>
@@ -114,7 +119,9 @@ export function FimProjeto({ titulo, children }: { titulo: string; children: Rea
         secao="projetos"
         className="mt-8 inline-flex min-h-11 items-center font-semibold"
       >
-        <span className="traco traco-fixo">Ver os outros projetos</span>
+        <span className="traco traco-fixo">
+          {t("Ver os outros projetos", "See the other projects")}
+        </span>
       </LinkSecao>
     </section>
   );

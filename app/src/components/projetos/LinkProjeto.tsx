@@ -1,23 +1,19 @@
 import type { ComponentProps } from "react";
 import { Link } from "react-router-dom";
+import type { Rota } from "../../data/paginas";
+import { useIdioma } from "../../hooks/useIdioma";
 import { marcarTela } from "../../utils/transicao";
 
 interface Props extends Omit<ComponentProps<"a">, "href" | "onClick"> {
-  para: string;
+  rota: Rota;
 }
 
-/** Página interna abre com transição; endereço externo é um link comum. */
-export function LinkProjeto({ para, children, ...resto }: Props) {
-  if (para.startsWith("http")) {
-    return (
-      <a {...resto} href={para}>
-        {children}
-      </a>
-    );
-  }
+/** Abre a página de um projeto, com transição. */
+export function LinkProjeto({ rota, children, ...resto }: Props) {
+  const { para } = useIdioma();
 
   return (
-    <Link {...resto} to={para} viewTransition onClick={marcarTela}>
+    <Link {...resto} to={para(rota)} viewTransition onClick={marcarTela}>
       {children}
     </Link>
   );

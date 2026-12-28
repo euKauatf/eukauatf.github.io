@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { destaques, outros, type Projeto } from "../../data/projetos";
+import { useIdioma } from "../../hooks/useIdioma";
 import { TituloComGrao } from "../TituloComGrao";
 import { LinkProjeto } from "./LinkProjeto";
 import { Tela } from "./Tela";
@@ -7,10 +8,12 @@ import { Tela } from "./Tela";
 const estiloLink = "inline-flex min-h-11 items-center font-semibold";
 
 function Imagem({ src, alt, largura, altura }: Projeto["imagem"]) {
+  const { t } = useIdioma();
+
   return (
     <img
       src={src}
-      alt={alt}
+      alt={t(...alt)}
       width={largura}
       height={altura}
       loading="lazy"
@@ -20,7 +23,8 @@ function Imagem({ src, alt, largura, altura }: Projeto["imagem"]) {
 }
 
 function Destaque({ projeto, invertido }: { projeto: Projeto; invertido: boolean }) {
-  const { nome, resumo, papel, tecnologias, imagem, link } = projeto;
+  const { t } = useIdioma();
+  const { nome, resumo, papel, tecnologias, imagem, rota } = projeto;
 
   return (
     <li
@@ -30,7 +34,7 @@ function Destaque({ projeto, invertido }: { projeto: Projeto; invertido: boolean
     >
       <div className={`moldura ${invertido ? "moldura-direita lg:order-last" : ""}`}>
         <Tela
-          para={link.para}
+          rota={rota}
           cena={imagem.cena}
           className="rounded-xl border-8 border-creme sm:border-[12px]"
         >
@@ -39,11 +43,11 @@ function Destaque({ projeto, invertido }: { projeto: Projeto; invertido: boolean
       </div>
       <div className="acompanha">
         <h3 className="text-3xl font-bold tracking-tight">{nome}</h3>
-        <p className="mt-4 text-lg leading-relaxed">{resumo}</p>
-        <p className="mt-4 leading-relaxed text-canela">{papel}</p>
+        <p className="mt-4 text-lg leading-relaxed">{t(...resumo)}</p>
+        <p className="mt-4 leading-relaxed text-canela">{t(...papel)}</p>
         <p className="mt-1 leading-relaxed text-canela">{tecnologias}</p>
-        <LinkProjeto para={link.para} className={`mt-4 ${estiloLink}`}>
-          <span className="traco traco-fixo">{link.texto}</span>
+        <LinkProjeto rota={rota} className={`mt-4 ${estiloLink}`}>
+          <span className="traco traco-fixo">{t("Ver o projeto", "See the project")}</span>
           <span className="sr-only">: {nome}</span>
         </LinkProjeto>
       </div>
@@ -52,7 +56,8 @@ function Destaque({ projeto, invertido }: { projeto: Projeto; invertido: boolean
 }
 
 function Linha({ projeto }: { projeto: Projeto }) {
-  const { nome, resumo, papel, tecnologias, imagem, link } = projeto;
+  const { t } = useIdioma();
+  const { nome, resumo, papel, tecnologias, imagem, rota } = projeto;
 
   return (
     <li
@@ -60,19 +65,19 @@ function Linha({ projeto }: { projeto: Projeto }) {
       className="grid items-center gap-x-8 gap-y-5 border-t-2 border-creme py-8 sm:grid-cols-[15rem_1fr] lg:grid-cols-[18rem_1fr_auto]"
     >
       <div className="miniatura">
-        <Tela para={link.para} cena={imagem.cena} className="rounded-lg border-4 border-creme bg-creme">
+        <Tela rota={rota} cena={imagem.cena} className="rounded-lg border-4 border-creme bg-creme">
           <Imagem {...imagem} />
         </Tela>
       </div>
       <div className="max-w-[38rem]">
         <h3 className="text-xl font-bold">{nome}</h3>
-        <p className="mt-2 leading-relaxed">{resumo}</p>
+        <p className="mt-2 leading-relaxed">{t(...resumo)}</p>
         <p className="mt-2 leading-relaxed text-canela">
-          {papel} {tecnologias}.
+          {t(...papel)} {tecnologias}.
         </p>
       </div>
-      <LinkProjeto para={link.para} className={`${estiloLink} sm:col-start-2 lg:col-start-3`}>
-        <span className="traco traco-fixo">{link.texto}</span>
+      <LinkProjeto rota={rota} className={`${estiloLink} sm:col-start-2 lg:col-start-3`}>
+        <span className="traco traco-fixo">{t("Ver o projeto", "See the project")}</span>
         <span className="sr-only">: {nome}</span>
       </LinkProjeto>
     </li>
@@ -80,6 +85,8 @@ function Linha({ projeto }: { projeto: Projeto }) {
 }
 
 export function ListaProjetos() {
+  const { t, para, ingles } = useIdioma();
+
   return (
     <section
       id="projetos"
@@ -87,7 +94,12 @@ export function ListaProjetos() {
       aria-labelledby="titulo-projetos"
       className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28"
     >
-      <TituloComGrao id="titulo-projetos">Projetos</TituloComGrao>
+      <TituloComGrao id="titulo-projetos">{t("Projetos", "Projects")}</TituloComGrao>
+      {ingles && (
+        <p className="mt-6 max-w-[40rem] text-lg leading-relaxed">
+          Screenshots are in Portuguese, like the original projects.
+        </p>
+      )}
 
       <ul className="mt-12 grid gap-20 lg:gap-28">
         {destaques.map((projeto, indice) => (
@@ -103,19 +115,22 @@ export function ListaProjetos() {
 
       <div className="border-t-2 border-creme pt-8">
         <p className="max-w-[44rem] leading-relaxed text-canela">
-        Em C#, também tenho um{" "}
-        <a
-          className="font-semibold text-cafe underline underline-offset-4"
-          href="https://github.com/euKauatf/AutomatizacaoCombosChigau"
-        >
-          contador de combos
-        </a>{" "}
-        para o restaurante de sushi da família, em andamento.
+          {t("Em C#, também tenho um", "In C#, I also have a")}{" "}
+          <a
+            className="font-semibold text-cafe underline underline-offset-4"
+            href="https://github.com/euKauatf/AutomatizacaoCombosChigau"
+          >
+            {t("contador de combos", "combo counter")}
+          </a>{" "}
+          {t(
+            "para o restaurante de sushi da família, em andamento.",
+            "for my family's sushi restaurant, in progress.",
+          )}
         </p>
         <p className="mt-4 text-canela">
-          Este site também é um projeto:{" "}
-          <Link className="font-semibold text-cafe underline underline-offset-4" to="/como-fiz">
-            veja como fiz
+          {t("Este site também é um projeto:", "This site is a project too:")}{" "}
+          <Link className="font-semibold text-cafe underline underline-offset-4" to={para("/como-fiz")}>
+            {t("veja como fiz", "see how I built it")}
           </Link>
           .
         </p>
