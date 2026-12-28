@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kauaportfs.vercel.app/sitemap.xml
+Sitemap: https://eukauatf.github.io/sitemap.xml

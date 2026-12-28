@@ -47,6 +47,10 @@ const cabeca404 = [
   `<meta name="robots" content="noindex" />`,
 ].join("\n    ");
 
+/** Endereço curto que leva a um arquivo. O GitHub Pages não tem redirecionamento próprio. */
+const atalho = (destino: string) =>
+  `<!doctype html><html lang="pt-BR"><meta charset="utf-8" /><title>Currículo de Kauã Fernandes</title><meta name="robots" content="noindex" /><meta http-equiv="refresh" content="0; url=${destino}" /><a href="${destino}">Abrir o currículo</a></html>\n`;
+
 /**
  * WhatsApp, LinkedIn e outros não rodam JavaScript. Por isso, cada endereço ganha um HTML
  * com o próprio título e a própria prévia. Também gera a 404 e o mapa do site.
@@ -73,9 +77,10 @@ export function gerarPaginas(): Plugin {
 
         const rotas = Object.keys(paginas) as Rota[];
         for (const rota of rotas) {
-          if (rota !== "/") emitir(`${rota.slice(1)}/index.html`, pagina(cabeca(rota)));
+          if (rota !== "/") emitir(`${rota.slice(1)}.html`, pagina(cabeca(rota)));
         }
         emitir("404.html", pagina(cabeca404));
+        emitir("curriculo.html", atalho("/Curriculo-Kaua.pdf"));
         emitir(
           "sitemap.xml",
           `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rotas

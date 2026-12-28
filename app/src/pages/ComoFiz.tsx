@@ -66,7 +66,7 @@ export default function ComoFiz() {
             não usam biblioteca. Aqui estão duas delas por dentro, para você mexer.
           </p>
           <div className="mt-7 flex">
-            <BotaoProjeto href="https://github.com/euKauatf/PortfolioKauatf">
+            <BotaoProjeto href="https://github.com/euKauatf/eukauatf.github.io">
               Ver o código
             </BotaoProjeto>
           </div>

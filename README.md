@@ -10,7 +10,7 @@ Portfólio - Kauã's Caffè
 
 Meu portfólio, com os projetos que fiz para problemas do dia a dia. O tema de cafeteria continua aqui: a xícara, o balcão e o grão no logo.
 
-**No ar:** [kauaportfs.vercel.app](https://kauaportfs.vercel.app)
+**No ar:** [eukauatf.github.io](https://eukauatf.github.io)
 
 <img alt="Prévia do portfólio: nome, tela de um projeto e uma xícara de café no balcão" src="app/public/previa/inicio.jpg">
 
@@ -33,6 +33,10 @@ npm run dev
 ```
 
 Antes de publicar, `npm run lint` e `npm run build` conferem o código.
+
+## Publicar
+
+Cada envio para a `main` publica o site no GitHub Pages. O passo a passo está em `.github/workflows/publicar.yml`.
 
 ## Onde fica cada coisa
 

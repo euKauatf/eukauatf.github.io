@@ -1,5 +1,5 @@
 /** Título, descrição e imagem de prévia de cada endereço do site. */
-export const SITE = "https://kauaportfs.vercel.app";
+export const SITE = "https://eukauatf.github.io";
 
 export interface Pagina {
   titulo: string;

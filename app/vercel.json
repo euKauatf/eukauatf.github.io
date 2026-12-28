@@ -1,4 +1,5 @@
 {
+  "cleanUrls": true,
   "redirects": [
     { "source": "/curriculo", "destination": "/Curriculo-Kaua.pdf", "permanent": false }
   ],
