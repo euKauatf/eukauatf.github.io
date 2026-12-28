@@ -106,7 +106,7 @@ export default function ProjetoKauaffe() {
               Os dados ficam no Firestore, e o login usa o Firebase Auth.
             </p>
           </div>
-          <div className="mx-auto w-full max-w-72 overflow-hidden rounded-[2rem] border-8 border-cafe lg:mr-0">
+          <div className="mx-auto w-full max-w-72 overflow-hidden rounded-[2rem] border-8 border-espresso lg:mr-0">
             <img
               src={mesa}
               width={560}

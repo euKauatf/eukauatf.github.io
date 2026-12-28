@@ -52,7 +52,7 @@ app/
     ├── hooks/
     ├── pages/
     ├── routes/
-    ├── styles/      cores e animações
+    ├── styles/      cores dos modos claro e escuro, e animações
     └── utils/
 ```
 

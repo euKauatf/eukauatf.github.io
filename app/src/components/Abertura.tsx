@@ -46,7 +46,7 @@ export function Abertura() {
           <Xicara className="pousa w-14 shrink-0 sm:w-28" />
           <LinkProjeto
             para="/projetos/otaviano-transportes"
-            className="tela relative min-w-0 flex-1 rounded-t-xl border-8 border-b-0 border-papel bg-papel shadow-[0_18px_40px_-18px_rgb(69_41_43/0.5)] sm:border-[12px] sm:border-b-0"
+            className="tela relative min-w-0 flex-1 rounded-t-xl border-8 border-b-0 border-papel bg-papel shadow-[0_18px_40px_-18px_rgb(var(--sombra)/0.5)] sm:border-[12px] sm:border-b-0"
           >
             <span data-tela className="block aspect-[1280/704] overflow-hidden rounded-t-sm">
               {/* Os mesmos tamanhos estão no preload do index.html */}
@@ -69,7 +69,7 @@ export function Abertura() {
         </div>
       </div>
 
-      <div className="relative h-12 border-t-8 border-balcao-escuro bg-balcao" />
+      <div className="relative h-12 border-t-8 border-madeira-escura bg-madeira" />
     </section>
   );
 }

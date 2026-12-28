@@ -54,7 +54,7 @@ export function DemoCotacao() {
       </div>
 
       <figure>
-        <div className="overflow-hidden rounded-xl border border-[#e2e8f0] bg-white text-[#334155]">
+        <div className="dia overflow-hidden rounded-xl border border-[#e2e8f0] bg-white text-[#334155]">
           <div className="bg-[#1e293b] px-5 py-6 text-center">
             <p className="text-lg font-bold text-white">Otaviano Transportes</p>
             <p className="mx-auto mt-3 w-fit rounded-full bg-[#90a1b9] px-4 py-1 text-sm font-bold text-[#1e293b]">

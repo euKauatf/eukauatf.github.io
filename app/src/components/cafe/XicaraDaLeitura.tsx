@@ -28,7 +28,7 @@ export function XicaraDaLeitura() {
           <path
             className="nivel-da-leitura"
             d="M-8 21c5-2.5 9 2.5 14 0s9 2.5 14 0 9 2.5 14 0 9 2.5 14 0V60H-8z"
-            fill="var(--color-canela)"
+            fill="var(--color-cafezinho)"
           />
         </g>
         <g fill="none" stroke="var(--color-cafe)" strokeWidth="2.6" strokeLinejoin="round">

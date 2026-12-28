@@ -34,7 +34,7 @@ function conferir({ pedido, nome, email, mensagem }: Anotado): Erros {
 }
 
 const estiloCampo =
-  "mt-2 block w-full rounded-lg border-2 border-balcao bg-white px-4 py-3 text-lg aria-invalid:border-terracota";
+  "mt-2 block w-full rounded-lg border-2 border-balcao bg-campo px-4 py-3 text-lg aria-invalid:border-terracota";
 
 function Escolha({ legenda, nome, opcoes }: { legenda: string; nome: string; opcoes: string[] }) {
   return (
@@ -44,7 +44,7 @@ function Escolha({ legenda, nome, opcoes }: { legenda: string; nome: string; opc
         {opcoes.map((opcao) => (
           <label
             key={opcao}
-            className="botao flex min-h-11 cursor-pointer items-center rounded-lg border-2 border-balcao bg-white px-4 font-medium has-checked:border-cafe has-checked:bg-cafe has-checked:text-papel has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-terracota"
+            className="botao flex min-h-11 cursor-pointer items-center rounded-lg border-2 border-balcao bg-campo px-4 font-medium has-checked:border-cafe has-checked:bg-cafe has-checked:text-papel has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-terracota"
           >
             <input type="radio" name={nome} value={opcao} className="sr-only" />
             {opcao}
@@ -114,7 +114,7 @@ export function FormularioContato() {
   });
   const mostrarErro = (campo: Campo) =>
     erros[campo] && (
-      <p id={`erro-${campo}`} className="mt-2 font-medium text-[#9c3f2d]">
+      <p id={`erro-${campo}`} className="mt-2 font-medium text-erro">
         {erros[campo]}
       </p>
     );
@@ -184,7 +184,7 @@ export function FormularioContato() {
             </p>
           )}
           {envio === "falhou" && (
-            <p className="chega mt-5 rounded-lg bg-[#f8ddd4] p-4 leading-relaxed">
+            <p className="chega mt-5 rounded-lg bg-erro-fundo p-4 leading-relaxed">
               Não deu para enviar, mas o texto continua aqui. Tente de novo ou escreva para{" "}
               <a href={`mailto:${contatos.email}`} className="font-semibold underline">
                 {contatos.email}

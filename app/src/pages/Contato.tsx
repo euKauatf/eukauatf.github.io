@@ -39,7 +39,7 @@ function CopiarEmail() {
     <button
       type="button"
       onClick={copiar}
-      className="botao min-h-11 rounded-lg bg-papel px-4 text-base hover:bg-white"
+      className="botao min-h-11 rounded-lg bg-papel px-4 text-base hover:bg-campo"
     >
       <span aria-live="polite">
         {aviso || (
@@ -74,7 +74,7 @@ export default function Contato() {
             <LinkContato href={contatos.telefone.link}>{contatos.telefone.texto}</LinkContato>
             <a
               href={contatos.whatsapp}
-              className="botao flex min-h-11 items-center rounded-lg bg-papel px-4 text-base hover:bg-white"
+              className="botao flex min-h-11 items-center rounded-lg bg-papel px-4 text-base hover:bg-campo"
             >
               Chamar no WhatsApp
             </a>

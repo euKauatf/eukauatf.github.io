@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { BotaoTema } from "./BotaoTema";
 import { Grao } from "./cafe/Grao";
 import { LinkSecao } from "./LinkSecao";
 
@@ -16,7 +17,7 @@ export function Cabecalho() {
       className={`relative z-20 transition-colors duration-200 ${transparente ? "bg-creme/0" : "bg-creme"}`}
       onKeyDown={(evento) => evento.key === "Escape" && fechar()}
     >
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between px-5 sm:px-8">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center px-5 sm:px-8">
         <Link to="/" className="flex items-center gap-2 py-5 text-lg font-bold">
           <Grao className="h-6" />
           Kauã Fernandes
@@ -24,7 +25,7 @@ export function Cabecalho() {
 
         <button
           type="button"
-          className="-mr-3 min-h-11 px-3 font-semibold md:hidden"
+          className="ml-auto min-h-11 px-3 font-semibold md:hidden"
           aria-expanded={aberto}
           aria-controls="menu"
           onClick={() => setAberto(!aberto)}
@@ -36,7 +37,7 @@ export function Cabecalho() {
           id="menu"
           aria-label="Principal"
           data-aberto={aberto}
-          className="menu w-full md:w-auto"
+          className="menu w-full md:ml-auto md:w-auto"
         >
           <ul className="flex flex-col overflow-hidden px-5 sm:px-8 md:px-0 md:flex-row md:gap-8 md:overflow-visible">
             <li>
@@ -61,6 +62,7 @@ export function Cabecalho() {
             </li>
           </ul>
         </nav>
+        <BotaoTema className="-mr-2.5 md:ml-5" />
       </div>
     </header>
   );

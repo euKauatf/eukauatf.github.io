@@ -24,7 +24,7 @@
 /* Comanda: o papel só aparece abaixo da fenda da impressora, com a ponta picotada */
 .saida-do-papel {
   clip-path: inset(0 -2rem -3rem);
-  filter: drop-shadow(0 10px 12px rgb(69 41 43 / 0.2));
+  filter: drop-shadow(0 10px 12px rgb(var(--sombra) / 0.2));
 }
 .papel-picotado {
   mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
@@ -41,6 +41,16 @@
 }
 .onda::before {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 44' preserveAspectRatio='none'%3E%3Cpath d='M0 14C60 28 110 28 170 16S300 0 350 10 440 4 480 14V44H0Z' fill='%23e6c9ac'/%3E%3C/svg%3E");
+}
+
+[data-tema="escuro"] {
+  .onda::before,
+  .onda::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 44' preserveAspectRatio='none'%3E%3Cpath d='M0 24C80 4 160 4 240 24S400 44 480 24V44H0Z' fill='%232b1d19'/%3E%3C/svg%3E");
+  }
+  .onda::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 44' preserveAspectRatio='none'%3E%3Cpath d='M0 14C60 28 110 28 170 16S300 0 350 10 440 4 480 14V44H0Z' fill='%23422d24'/%3E%3C/svg%3E");
+  }
 }
 
 /* Xícara da leitura: sem suporte à rolagem animada, fica cheia e sempre visível */
@@ -82,7 +92,7 @@
     position: absolute;
     inset: 100% 0 auto;
     background: var(--color-creme);
-    box-shadow: 0 16px 24px -16px rgb(69 41 43 / 0.45);
+    box-shadow: 0 16px 24px -16px rgb(var(--sombra) / 0.45);
     display: grid;
     grid-template-rows: 0fr;
     visibility: hidden;
@@ -168,7 +178,7 @@
         box-shadow 300ms var(--saida);
     }
     a:hover > .inclina {
-      box-shadow: 0 24px 40px -24px rgb(69 41 43 / 0.55);
+      box-shadow: 0 24px 40px -24px rgb(var(--sombra) / 0.55);
     }
 
     /* A tela percorre a página do projeto; ao sair, volta rápido */
@@ -311,6 +321,20 @@
     animation-duration: 160ms;
   }
 
+  /* Troca de tema: o novo se espalha a partir do botão */
+  [data-trocando] * {
+    transition: none !important;
+    view-transition-name: none !important;
+  }
+  [data-trocando]::view-transition-old(root),
+  [data-trocando]::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  [data-trocando]::view-transition-new(root) {
+    animation: espalhar 550ms var(--deslocar);
+  }
+
   /* No toque não há mouse: a página do projeto acompanha a rolagem */
   @media (hover: none) {
     @supports (animation-timeline: view()) {
@@ -429,7 +453,7 @@
 }
 @keyframes destacar {
   from {
-    background: #cfe3cf;
+    background: var(--color-destaque);
   }
 }
 @keyframes entra {
@@ -471,6 +495,14 @@
   to {
     opacity: 1;
     transform: translateY(-4px);
+  }
+}
+@keyframes espalhar {
+  from {
+    clip-path: circle(0 at var(--gota));
+  }
+  to {
+    clip-path: circle(var(--alcance) at var(--gota));
   }
 }
 @keyframes percorrer {

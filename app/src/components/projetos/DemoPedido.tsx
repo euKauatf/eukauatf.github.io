@@ -72,7 +72,7 @@ export function DemoPedido() {
 
   return (
     <div>
-      <div className="grid overflow-hidden rounded-xl bg-[#f3f6fb] text-[#17223f] lg:grid-cols-2">
+      <div className="dia grid overflow-hidden rounded-xl bg-[#f3f6fb] text-[#17223f] lg:grid-cols-2">
         <div className="flex flex-col p-5 sm:p-8">
           <h3 className="flex min-h-11 items-center text-lg font-bold">O cliente, na mesa 5</h3>
           <ul>

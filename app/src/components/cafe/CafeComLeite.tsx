@@ -1,5 +1,17 @@
 import { useEffect, useRef } from "react";
-import type { Ponto, Recado } from "../../utils/cafeComLeite.worker";
+import type { Ponto, Recado, Tons } from "../../utils/cafeComLeite.worker";
+import { cor } from "../../utils/cores";
+import { aoMudarTema } from "../../utils/tema";
+
+const partes = (nome: string) =>
+  [1, 3, 5].map((i) => parseInt(cor(nome).slice(i, i + 2), 16) / 255);
+
+const lerTons = (): Tons => ({
+  fundo: partes("creme"),
+  veio1: partes("veio-1"),
+  veio2: partes("veio-2"),
+  veio3: partes("veio-3"),
+});
 
 /** Coloca a bebida no recipiente e avisa o worker do que acontece na página. */
 function servir(recipiente: HTMLElement) {
@@ -19,7 +31,9 @@ function servir(recipiente: HTMLElement) {
   const offscreen = tela.transferControlToOffscreen();
   const { clientWidth: largura, clientHeight: altura } = recipiente;
   const escala = Math.min(devicePixelRatio, 1.5);
-  enviar({ tipo: "servir", tela: offscreen, largura, altura, escala, parado }, [offscreen]);
+  const tons = lerTons();
+  enviar({ tipo: "servir", tela: offscreen, largura, altura, escala, parado, tons }, [offscreen]);
+  const deixarTema = aoMudarTema(() => enviar({ tipo: "tons", tons: lerTons() }));
 
   const tamanho = new ResizeObserver(() =>
     enviar({ tipo: "tamanho", largura: recipiente.clientWidth, altura: recipiente.clientHeight }),
@@ -37,6 +51,7 @@ function servir(recipiente: HTMLElement) {
     eventos.abort();
     tamanho.disconnect();
     vista.disconnect();
+    deixarTema();
     worker.terminate();
     tela.remove();
   }

@@ -70,7 +70,7 @@ export function DemoAnonimato() {
 
   return (
     <div>
-      <div className="grid overflow-hidden rounded-xl bg-white text-[#1e293b] lg:grid-cols-[5fr_7fr]">
+      <div className="dia grid overflow-hidden rounded-xl bg-white text-[#1e293b] lg:grid-cols-[5fr_7fr]">
         <div className="bg-[#eef3fb] p-5 sm:p-8">
           <div className="grid gap-2" role="group" aria-label="Escolher o curso">
             {recortes.map((item, indice) => (

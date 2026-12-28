@@ -43,7 +43,7 @@ export default function Cena({ nome }: { nome: NomeCena }) {
           data-toque
           className="absolute -top-[2.4%] -left-[1.5%] aspect-square w-[3%] rounded-full bg-terracota opacity-0"
         />
-        <svg viewBox="0 0 24 28" className="absolute w-[3.6%] min-w-3 overflow-visible">
+        <svg viewBox="0 0 24 28" className="dia absolute w-[3.6%] min-w-3 overflow-visible">
           <path
             d="M1 1v21l6-5 4 9 4-2-4-8h8z"
             fill="var(--color-cafe)"

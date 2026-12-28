@@ -1,5 +1,7 @@
+import { cor } from "./cores";
 import { desenharGrao } from "./desenharGrao";
 import { agitacao, alturaEm, avancar, criarMolas, empurrar, PASSO, type Ajuste } from "./molas";
+import { aoMudarTema } from "./tema";
 
 export interface OpcoesDoTanque extends Ajuste {
   /** Mostra as colunas em vez do líquido pronto. */
@@ -25,15 +27,19 @@ const GRAVIDADE = 1500;
 const NIVEL = 0.52; // parte da altura ocupada pelo café
 const LIMITE_DE_GRAOS = 5;
 
-const cor = (nome: string) =>
-  getComputedStyle(document.documentElement).getPropertyValue(`--color-${nome}`);
-
 /** Um tanque de café para mexer, na página que explica o site. */
 export function encherTanque(tela: HTMLCanvasElement, inicial: OpcoesDoTanque): Tanque {
   const pincel = tela.getContext("2d");
   if (!pincel) return { jogarGrao() {}, ajustar() {}, parar() {} };
 
-  const cores = { cafe: cor("cafe"), canela: cor("canela"), grao: cor("balcao"), risco: cor("creme") };
+  const lerCores = () => ({
+    cafe: cor("espresso"),
+    coluna: cor("cafezinho"),
+    linha: cor("cafe"),
+    grao: cor("balcao"),
+    risco: cor("creme"),
+  });
+  let cores = lerCores();
   const eventos = new AbortController();
   let opcoes = inicial;
   let largura = 0;
@@ -73,7 +79,7 @@ export function encherTanque(tela: HTMLCanvasElement, inicial: OpcoesDoTanque): 
     if (opcoes.porDentro) {
       molas.alturas.forEach((onda, i) => {
         const topo = altura * (1 - NIVEL) - onda;
-        pincel.fillStyle = cores.canela;
+        pincel.fillStyle = cores.coluna;
         pincel.fillRect(i * COLUNA + 1.5, topo, COLUNA - 3, altura - topo);
       });
     } else {
@@ -94,10 +100,10 @@ export function encherTanque(tela: HTMLCanvasElement, inicial: OpcoesDoTanque): 
       // A linha que liga as molas, com um ponto em cada uma
       pincel.beginPath();
       molas.alturas.forEach((_, i) => pincel.lineTo((i + 0.5) * COLUNA, superficie((i + 0.5) * COLUNA)));
-      pincel.strokeStyle = cores.cafe;
+      pincel.strokeStyle = cores.linha;
       pincel.lineWidth = 2;
       pincel.stroke();
-      pincel.fillStyle = cores.cafe;
+      pincel.fillStyle = cores.linha;
       molas.alturas.forEach((_, i) => {
         pincel.beginPath();
         pincel.arc((i + 0.5) * COLUNA, superficie((i + 0.5) * COLUNA), 4, 0, Math.PI * 2);
@@ -134,6 +140,10 @@ export function encherTanque(tela: HTMLCanvasElement, inicial: OpcoesDoTanque): 
     desenhar();
   });
   tamanho.observe(tela);
+  const deixarTema = aoMudarTema(() => {
+    cores = lerCores();
+    desenhar();
+  });
 
   // Passar o mouse ou o dedo na superfície arrasta o café
   let ultimoY = 0;
@@ -172,6 +182,7 @@ export function encherTanque(tela: HTMLCanvasElement, inicial: OpcoesDoTanque): 
     parar() {
       cancelAnimationFrame(quadro);
       tamanho.disconnect();
+      deixarTema();
       eventos.abort();
     },
   };

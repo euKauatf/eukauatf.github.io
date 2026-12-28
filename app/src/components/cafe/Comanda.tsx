@@ -52,10 +52,10 @@ export function Comanda({ anotado, enviada }: { anotado: Anotado; enviada: boole
 
   return (
     <div className="mx-auto max-w-md">
-      <div className="relative z-1 h-5 rounded-full bg-cafe" />
+      <div className="relative z-1 h-5 rounded-full bg-espresso" />
       <div className="saida-do-papel -mt-2.5 px-4 sm:px-6">
         <div ref={papel}>
-          <div className="papel-picotado bg-white px-5 pt-9 pb-9">
+          <div className="dia papel-picotado bg-comanda px-5 pt-9 pb-9 text-cafe">
             <h3 className="flex items-center gap-2.5 text-xl font-bold tracking-tight">
               <Grao className="h-6 w-auto" />
               Sua comanda

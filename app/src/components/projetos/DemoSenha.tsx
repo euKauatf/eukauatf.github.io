@@ -103,7 +103,7 @@ export function DemoSenha() {
           </form>
         </div>
 
-        <div className="overflow-hidden rounded-xl border border-[#dcdce6] bg-white text-[#1d1d1b]">
+        <div className="dia overflow-hidden rounded-xl border border-[#dcdce6] bg-white text-[#1d1d1b]">
           <h3 className="bg-[#3b4cca] px-5 py-4 text-lg font-bold text-white sm:px-8">
             O que fica no banco
           </h3>

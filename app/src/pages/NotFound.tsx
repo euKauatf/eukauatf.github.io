@@ -30,7 +30,7 @@ export default function NotFound() {
         </div>
         <XicaraVirada className="w-full max-w-md self-end lg:justify-self-end" />
       </div>
-      <div data-balcao className="h-12 border-t-8 border-balcao-escuro bg-balcao" />
+      <div data-balcao className="h-12 border-t-8 border-madeira-escura bg-madeira" />
     </section>
   );
 }

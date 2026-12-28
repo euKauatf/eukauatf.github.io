@@ -5,6 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- cabeca -->
     <meta name="theme-color" content="#f5e4d3" />
+    <script>
+      // Antes da primeira pintura, para a página não piscar clara no modo escuro (veja utils/tema.ts)
+      (function () {
+        var tema;
+        try {
+          tema = localStorage.getItem("tema");
+        } catch (erro) {}
+        if (!tema) tema = matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro";
+        document.documentElement.dataset.tema = tema;
+        if (tema === "escuro") document.querySelector('meta[name="theme-color"]').content = "#2b1d19";
+      })();
+    </script>
     <link rel="icon" href="/favicon.png" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

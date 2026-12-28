@@ -5,7 +5,7 @@ export function XicaraVirada({ className }: { className?: string }) {
       <path
         className="derrama"
         d="M134 150c4-9 22-12 46-12h96c34 0 58 3 66 12z"
-        fill="var(--color-canela)"
+        fill="var(--color-cafezinho)"
       />
       <g transform="rotate(9 138 148)">
         <g className="tomba">

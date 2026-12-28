@@ -64,7 +64,7 @@ void main() {
 
 /** Veios em três tons chapados, no mesmo traço dos desenhos do site. */
 const PINTAR = `${COMUM}
-uniform sampler2D desvio;
+uniform sampler2D desvio; uniform vec3 fundo, veio1, veio2, veio3;
 float faixa(float nivel, float c, float l) { return smoothstep(nivel - l, nivel + l, c); }
 void main() {
   vec2 q = uv * vec2(aspecto, 1.) + texture(desvio, uv).xy;
@@ -77,9 +77,9 @@ void main() {
   // Atrás do texto, os veios ficam mais finos e claros
   float lado = aspecto > 1. ? smoothstep(.28, .62, uv.x) : .35;
   c *= mix(.80, 1., lado);
-  vec3 tom = mix(vec3(.961, .894, .827), vec3(.945, .859, .773), faixa(.56, c, l));
-  tom = mix(tom, vec3(.922, .812, .702), faixa(.80, c, l));
-  tom = mix(tom, vec3(.890, .757, .627), faixa(.95, c, l));
+  vec3 tom = mix(fundo, veio1, faixa(.56, c, l));
+  tom = mix(tom, veio2, faixa(.80, c, l));
+  tom = mix(tom, veio3, faixa(.95, c, l));
   cor = vec4(tom, 1.);
 }`;
 
@@ -89,8 +89,19 @@ const DESCANSO = 3200;
 const FREIO = 1600;
 
 export type Ponto = [x: number, y: number];
+/** Cor de cada camada, em vermelho, verde e azul de 0 a 1. */
+export type Tons = Record<"fundo" | "veio1" | "veio2" | "veio3", number[]>;
 export type Recado =
-  | { tipo: "servir"; tela: OffscreenCanvas; largura: number; altura: number; escala: number; parado: boolean }
+  | {
+      tipo: "servir";
+      tela: OffscreenCanvas;
+      largura: number;
+      altura: number;
+      escala: number;
+      parado: boolean;
+      tons: Tons;
+    }
+  | { tipo: "tons"; tons: Tons }
   | { tipo: "tamanho"; largura: number; altura: number }
   | { tipo: "mexer"; a: Ponto; b: Ponto; impulso: Ponto; raio?: number }
   | { tipo: "visivel"; visivel: boolean };
@@ -104,7 +115,7 @@ interface Alvo {
 
 type Servir = Extract<Recado, { tipo: "servir" }>;
 
-function servir({ tela, largura, altura, escala, parado }: Servir) {
+function servir({ tela, largura, altura, escala, parado, tons }: Servir) {
   const gl = tela.getContext("webgl2", {
     alpha: false,
     antialias: false,
@@ -229,7 +240,7 @@ function servir({ tela, largura, altura, escala, parado }: Servir) {
     noPar(transportar, velocidade, { velocidade: velocidade.ler, campo: velocidade.ler }, { perda: 1.1, arrasta: 0 });
     noPar(transportar, desvio, { velocidade: velocidade.ler, campo: desvio.ler }, { perda: 0.16, arrasta: 1 });
   };
-  const desenhar = () => passar(pintar, null, { desvio: desvio.ler });
+  const desenhar = () => passar(pintar, null, { desvio: desvio.ler }, tons);
 
   // A primeira mexida acontece sozinha, em espiral
   const DURACAO = 1.8;
@@ -293,6 +304,10 @@ function servir({ tela, largura, altura, escala, parado }: Servir) {
 
   return {
     ajustar,
+    colorir(novos: Tons) {
+      tons = novos;
+      desenhar();
+    },
     mexer(a: Ponto, b: Ponto, impulso: Ponto, raio?: number) {
       colher(a, b, impulso, raio);
       mexeu();
@@ -311,6 +326,7 @@ self.onmessage = ({ data }: MessageEvent<Recado>) => {
     bebida = servir(data);
     self.postMessage(bebida !== null);
   } else if (data.tipo === "tamanho") bebida?.ajustar(data.largura, data.altura);
+  else if (data.tipo === "tons") bebida?.colorir(data.tons);
   else if (data.tipo === "mexer") bebida?.mexer(data.a, data.b, data.impulso, data.raio);
   else bebida?.mostrar(data.visivel);
 };

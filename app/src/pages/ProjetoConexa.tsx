@@ -85,7 +85,7 @@ export default function ProjetoConexa() {
               alt="Edição de um formulário no Conexa, com a prévia das perguntas ao lado"
               className="block h-auto w-full rounded-xl border-8 border-creme sm:border-[12px]"
             />
-            <div className="mx-auto w-full max-w-72 overflow-hidden rounded-[2rem] border-8 border-cafe">
+            <div className="mx-auto w-full max-w-72 overflow-hidden rounded-[2rem] border-8 border-espresso">
               <img
                 src={resposta}
                 width={560}

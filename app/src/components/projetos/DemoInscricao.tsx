@@ -78,7 +78,7 @@ export function DemoInscricao() {
 
   return (
     <div>
-      <div className="rounded-xl bg-white p-5 text-[#1f2937] sm:p-8">
+      <div className="dia rounded-xl bg-white p-5 text-[#1f2937] sm:p-8">
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar atividades">
           {filtros.map(({ valor, texto }) => (
             <button

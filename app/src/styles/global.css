@@ -8,22 +8,82 @@
   font-display: swap;
 }
 
-/* Mesmas cores do README do perfil no GitHub */
-@theme {
+/* Mesmas cores do README do perfil no GitHub. "static" mantém as que só o canvas usa. */
+@theme static {
   --font-sans: "Schibsted Grotesk", system-ui, sans-serif;
   --color-creme: #f5e4d3;
   --color-papel: #fffaf3;
   --color-cafe: #45292b;
   --color-canela: #6b4030;
   --color-balcao: #8a5a3b;
-  --color-balcao-escuro: #734930;
   --color-folha: #416e42;
   --color-terracota: #b4503c;
+  --color-campo: #ffffff;
+  --color-comanda: #ffffff;
+  --color-erro: #9c3f2d;
+  --color-erro-fundo: #f8ddd4;
+  --color-destaque: #cfe3cf;
+
+  /* O café, a espuma e o balcão */
+  --color-espresso: #45292b;
+  --color-cafezinho: #6b4030;
+  --color-leite: #f5e4d3;
+  --color-fio: #c9a27f;
+  --color-madeira: #8a5a3b;
+  --color-madeira-escura: #734930;
+
+  /* Veios do café com leite, do mais claro ao mais forte */
+  --color-veio-1: #f1dbc5;
+  --color-veio-2: #ebcfb3;
+  --color-veio-3: #e3c1a0;
+}
+
+:root {
+  --sombra: 69 41 43;
+}
+
+/* Modo escuro: a cafeteria à noite. Texto vira leite e fundo vira café torrado. */
+[data-tema="escuro"] {
+  color-scheme: dark;
+  --sombra: 0 0 0;
+  --color-creme: #2b1d19;
+  --color-papel: #1e1412;
+  --color-cafe: #f3e3d2;
+  --color-canela: #d6b89d;
+  --color-balcao: #a8754f;
+  --color-folha: #93bd89;
+  --color-terracota: #e5856b;
+  --color-campo: #150d0c;
+  --color-comanda: #f7ecdd;
+  --color-erro: #f2a693;
+  --color-erro-fundo: #4b241c;
+  --color-destaque: #3f5237;
+  --color-espresso: #4e3127;
+  --color-cafezinho: #8a5638;
+  --color-fio: #75503b;
+  --color-madeira: #5f3d2c;
+  --color-madeira-escura: #7a5139;
+  --color-veio-1: #35241e;
+  --color-veio-2: #412c23;
+  --color-veio-3: #4d3227;
+}
+
+/* O que continua claro à noite: papel de comanda e telas dos projetos */
+.dia {
+  color-scheme: light;
+  --color-creme: #f5e4d3;
+  --color-papel: #fffaf3;
+  --color-cafe: #45292b;
+  --color-canela: #6b4030;
+  --color-balcao: #8a5a3b;
+  --color-folha: #416e42;
+  --color-terracota: #b4503c;
+  --color-destaque: #cfe3cf;
 }
 
 @layer base {
   html {
-    background: var(--color-cafe);
+    background: var(--color-espresso);
     /* Espaço para a xícara não ficar na frente do que recebe o foco */
     scroll-padding-bottom: 5rem;
   }

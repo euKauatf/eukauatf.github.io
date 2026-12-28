@@ -1,5 +1,7 @@
+import { cor } from "./cores";
 import { desenharGrao } from "./desenharGrao";
 import { agitacao, alturaEm, avancar, criarMolas, empurrar, PASSO, type Ajuste } from "./molas";
+import { aoMudarTema } from "./tema";
 
 /** O café que sobe acima do rodapé, com a superfície feita de molas (veja molas.ts). */
 const COLUNA = 8; // largura de cada coluna, em px
@@ -23,14 +25,17 @@ interface Gota {
   raio: number;
 }
 
-const cor = (nome: string) =>
-  getComputedStyle(document.documentElement).getPropertyValue(`--color-${nome}`);
-
 export function encherRodape(tela: HTMLCanvasElement, rodape: HTMLElement): () => void {
   const pincel = tela.getContext("2d");
   if (!pincel) return () => {};
 
-  const cores = { cafe: cor("cafe"), fundo: cor("canela"), grao: cor("balcao"), risco: cor("creme") };
+  const lerCores = () => ({
+    cafe: cor("espresso"),
+    fundo: cor("cafezinho"),
+    grao: cor("balcao"),
+    risco: cor("creme"),
+  });
+  let cores = lerCores();
   const parado = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const eventos = new AbortController();
 
@@ -186,6 +191,10 @@ export function encherRodape(tela: HTMLCanvasElement, rodape: HTMLElement): () =
 
   const tamanho = new ResizeObserver(medir);
   tamanho.observe(tela);
+  const deixarTema = aoMudarTema(() => {
+    cores = lerCores();
+    desenhar();
+  });
 
   if (!parado) {
     const opcoes = { signal: eventos.signal, passive: true };
@@ -227,6 +236,7 @@ export function encherRodape(tela: HTMLCanvasElement, rodape: HTMLElement): () =
   return () => {
     cancelAnimationFrame(quadro);
     tamanho.disconnect();
+    deixarTema();
     eventos.abort();
   };
 }

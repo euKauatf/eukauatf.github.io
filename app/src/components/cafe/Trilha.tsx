@@ -80,7 +80,7 @@ export function Trilha({ children }: { children: ReactNode }) {
     <div ref={area} className="trilha relative isolate">
       {children}
       <svg aria-hidden="true" className="pointer-events-none absolute inset-0 size-full">
-        <path ref={linha} fill="none" stroke="#c9a27f" strokeWidth="3" strokeLinecap="round" />
+        <path ref={linha} fill="none" stroke="var(--color-fio)" strokeWidth="3" strokeLinecap="round" />
         <g ref={grao} style={{ opacity: 0 }}>
           <ellipse rx="10" ry="14" fill="var(--color-balcao)" />
           <path
