@@ -2,85 +2,14 @@
 <!--
   Fonte do currículo. Para atualizar: edite este arquivo, abra no Edge ou no Chrome,
   aperte Ctrl+P, escolha "Salvar como PDF" e grave em app/public/Curriculo-Kaua.pdf.
+  O que mudar aqui também precisa mudar em resume.html, a versão em inglês.
 -->
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <title>Currículo de Kauã Fernandes</title>
     <meta name="author" content="Kauã Fernandes" />
-    <style>
-      @page {
-        size: A4;
-        margin: 12mm 16mm;
-      }
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-      body {
-        max-width: 178mm;
-        margin: 0 auto;
-        color: #2f1c1d;
-        font:
-          10pt/1.4 "Segoe UI",
-          Arial,
-          sans-serif;
-        print-color-adjust: exact;
-      }
-      a {
-        color: inherit;
-        text-decoration-color: #b08d78;
-        text-underline-offset: 2px;
-      }
-      header {
-        border-bottom: 2.5pt solid #8a5a3b;
-        padding-bottom: 7pt;
-      }
-      h1 {
-        font-size: 25pt;
-        line-height: 1.1;
-        letter-spacing: -0.02em;
-        color: #45292b;
-      }
-      .cargo {
-        margin-top: 2pt;
-        font-size: 12pt;
-        color: #6b4030;
-      }
-      address {
-        margin-top: 6pt;
-        font-style: normal;
-      }
-      address > p > * + * {
-        margin-left: 12pt;
-      }
-      h2 {
-        margin: 9pt 0 3pt;
-        font-size: 12.5pt;
-        line-height: 1.2;
-        color: #8a4a2c;
-      }
-      .item {
-        margin-top: 5pt;
-        break-inside: avoid;
-      }
-      h3 {
-        font-size: 10.5pt;
-      }
-      /* A data fica na mesma linha do título, para os sistemas de seleção lerem os dois juntos */
-      h3 span {
-        margin-left: 6pt;
-        font-weight: 400;
-        color: #6b4030;
-      }
-      ul {
-        padding-left: 11pt;
-      }
-      li::marker {
-        color: #8a5a3b;
-      }
-    </style>
+    <link rel="stylesheet" href="curriculo.css" />
   </head>
   <body>
     <header>

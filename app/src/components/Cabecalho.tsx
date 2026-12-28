@@ -62,8 +62,11 @@ export function Cabecalho() {
               </Link>
             </li>
             <li>
-              <a href="/Curriculo-Kaua.pdf" hrefLang="pt-BR" className={estiloLink}>
-                <span className="traco">{t("Currículo", "Résumé (PT)")}</span>
+              <a
+                href={t("/Curriculo-Kaua.pdf", "/Kaua-Fernandes-Resume.pdf")}
+                className={estiloLink}
+              >
+                <span className="traco">{t("Currículo", "Résumé")}</span>
               </a>
             </li>
           </ul>

@@ -42,9 +42,9 @@ Cada envio para a `main` publica o site no GitHub Pages. O passo a passo está e
 
 ```text
 app/
-├── curriculo/     currículo em HTML, que vira o PDF
+├── curriculo/     currículos em HTML, em português e em inglês, que viram os PDFs
 ├── plugins/       gera o HTML de cada página, com título e prévia do link
-├── public/        PDF do currículo, fonte, ícones e imagens de prévia
+├── public/        PDFs do currículo, fonte, ícones e imagens de prévia
 └── src/
     ├── assets/      imagens dos projetos
     ├── components/  partes das páginas
