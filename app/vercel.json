@@ -1,12 +1,5 @@
 {
-  "cleanUrls": true,
   "redirects": [
-    { "source": "/curriculo", "destination": "/Curriculo-Kaua.pdf", "permanent": false }
-  ],
-  "headers": [
-    {
-      "source": "/(assets|fontes)/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
-    }
+    { "source": "/:path*", "destination": "https://eukauatf.github.io/:path*", "permanent": true }
   ]
 }

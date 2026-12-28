@@ -5,11 +5,9 @@ import { LinkSecao } from "../LinkSecao";
 interface TopoProps {
   nome: string;
   resumo: string;
-  imagem?: { src: string; alt: string; largura: number; altura: number };
+  imagem: { src: string; alt: string; largura: number; altura: number };
   /** Recorta a imagem a partir do topo, por exemplo "1100 / 604". */
   proporcao?: string;
-  /** No lugar da imagem, quando o projeto não tem captura. */
-  ilustracao?: ReactNode;
   /** Links do projeto: site, código. */
   children: ReactNode;
 }
@@ -19,7 +17,6 @@ export function TopoProjeto({
   resumo,
   imagem,
   proporcao,
-  ilustracao,
   children,
 }: TopoProps) {
   return (
@@ -46,17 +43,14 @@ export function TopoProjeto({
               className="overflow-hidden rounded-sm"
               style={{ viewTransitionName: "tela-projeto", aspectRatio: proporcao }}
             >
-              {ilustracao}
-              {imagem && (
-                <img
-                  src={imagem.src}
-                  alt={imagem.alt}
-                  width={imagem.largura}
-                  height={imagem.altura}
-                  fetchPriority="high"
-                  className="block h-auto w-full"
-                />
-              )}
+              <img
+                src={imagem.src}
+                alt={imagem.alt}
+                width={imagem.largura}
+                height={imagem.altura}
+                fetchPriority="high"
+                className="block h-auto w-full"
+              />
             </div>
           </div>
         </div>

@@ -3,6 +3,7 @@ import sigme from "@/assets/images/projetos/sigme.webp";
 import estudos from "@/assets/images/projetos/estudos-csharp.webp";
 import estugram from "@/assets/images/projetos/estugram-exercicio.webp";
 import kauaffe from "@/assets/images/projetos/kauaffe-cardapio.webp";
+import conexa from "@/assets/images/projetos/conexa.webp";
 import type { NomeCena } from "./cenas";
 
 export interface Projeto {
@@ -10,7 +11,7 @@ export interface Projeto {
   resumo: string;
   papel: string;
   tecnologias: string;
-  imagem?: { src: string; alt: string; largura: number; altura: number; cena?: NomeCena };
+  imagem: { src: string; alt: string; largura: number; altura: number; cena?: NomeCena };
   link: { texto: string; para: string };
 }
 
@@ -68,6 +69,12 @@ export const outros: Projeto[] = [
       "Pesquisas com ex-alunos, para a universidade entender por que eles saem. Em andamento.",
     papel: "Fiz o front-end. A API em .NET é dos meus colegas.",
     tecnologias: "React, TypeScript, .NET 8",
+    imagem: {
+      src: conexa,
+      alt: "Resultados de uma pesquisa no Conexa, com um gráfico para cada pergunta",
+      largura: 1100,
+      altura: 688,
+    },
     link: { texto: "Ver o projeto", para: "/projetos/conexa" },
   },
   {

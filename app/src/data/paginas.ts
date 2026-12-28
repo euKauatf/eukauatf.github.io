@@ -53,7 +53,7 @@ export const paginas = {
     descricao:
       "Pesquisas com ex-alunos, para uma universidade entender por que eles saem. Front-end em React e TypeScript.",
     previa: "conexa.jpg",
-    previaAlt: "Desenho de um envelope e de uma folha de resultados",
+    previaAlt: "Resultados de uma pesquisa no Conexa",
   },
   "/projetos/estudos-csharp": {
     titulo: "Estudos C#, projeto de Kauã Fernandes",

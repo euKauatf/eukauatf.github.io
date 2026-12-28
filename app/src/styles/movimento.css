@@ -21,16 +21,6 @@
     transform 160ms var(--saida);
 }
 
-/* Desenho da pesquisa: cada parte se move a partir do próprio lugar */
-.pesquisa g,
-.pesquisa rect {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.pesquisa [data-resposta] {
-  transform-origin: 0 50%;
-}
-
 /* Comanda: o papel só aparece abaixo da fenda da impressora, com a ponta picotada */
 .saida-do-papel {
   clip-path: inset(0 -2rem -3rem);

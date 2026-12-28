@@ -1,4 +1,6 @@
-import { Pesquisa } from "../components/cafe/Pesquisa";
+import resultados from "@/assets/images/projetos/conexa.webp";
+import formulario from "@/assets/images/projetos/conexa-formulario.webp";
+import resposta from "@/assets/images/projetos/conexa-resposta.webp";
 import { DemoAnonimato } from "../components/projetos/DemoAnonimato";
 import {
   BotaoProjeto,
@@ -18,7 +20,12 @@ export default function ProjetoConexa() {
       <TopoProjeto
         nome="Conexa"
         resumo="Pesquisas com ex-alunos, para a universidade entender por que eles saem. Em andamento."
-        ilustracao={<Pesquisa className="block h-auto w-full" />}
+        imagem={{
+          src: resultados,
+          alt: "Resultados de uma pesquisa no Conexa, com a taxa de resposta e um gráfico para cada pergunta",
+          largura: 1100,
+          altura: 688,
+        }}
       >
         <BotaoProjeto href="https://github.com/euKauatf/Conexa">Ver o código</BotaoProjeto>
       </TopoProjeto>
@@ -33,8 +40,8 @@ export default function ProjetoConexa() {
               receber e lê os resultados.
             </p>
             <p className="mt-4 text-lg leading-relaxed">
-              O ex-aluno recebe um link e responde uma vez, sem criar conta. Como é
-              uma ferramenta interna, não mostro as telas dela aqui.
+              O ex-aluno recebe um link e responde uma vez, sem criar conta. As
+              telas desta página são reais, com pessoas e respostas fictícias.
             </p>
           </div>
           <Ficha
@@ -61,6 +68,36 @@ export default function ProjetoConexa() {
       </FaixaCreme>
 
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <section className="pt-16 lg:pt-24">
+          <div className="max-w-[40rem]">
+            <TituloSecao>Os dois lados da pesquisa</TituloSecao>
+            <p className="mt-5 text-lg leading-relaxed">
+              Enquanto a equipe monta o formulário, a prévia ao lado mostra como ele
+              vai chegar. O ex-aluno responde pelo celular e vê quanto falta.
+            </p>
+          </div>
+          <div className="mt-10 grid items-center gap-x-14 gap-y-10 lg:grid-cols-[1fr_17rem]">
+            <img
+              src={formulario}
+              width={1100}
+              height={688}
+              loading="lazy"
+              alt="Edição de um formulário no Conexa, com a prévia das perguntas ao lado"
+              className="block h-auto w-full rounded-xl border-8 border-creme sm:border-[12px]"
+            />
+            <div className="mx-auto w-full max-w-72 overflow-hidden rounded-[2rem] border-8 border-cafe">
+              <img
+                src={resposta}
+                width={560}
+                height={1149}
+                loading="lazy"
+                alt="Pesquisa aberta no celular, com duas de cinco perguntas respondidas"
+                className="block h-auto w-full"
+              />
+            </div>
+          </div>
+        </section>
+
         <section className="py-16 lg:py-24">
           <TituloSecao>O que eu fiz</TituloSecao>
           <ul className="mt-8 grid gap-x-14 gap-y-7 text-lg leading-relaxed sm:grid-cols-2">
