@@ -1,0 +1,88 @@
+import cotacao from "@/assets/images/projetos/otaviano-cotacao.webp";
+import sigme from "@/assets/images/projetos/sigme.webp";
+import estugram from "@/assets/images/projetos/estugram-exercicio.webp";
+import kauaffe from "@/assets/images/projetos/kauaffe-cardapio.webp";
+import type { NomeCena } from "./cenas";
+
+export interface Projeto {
+  nome: string;
+  resumo: string;
+  papel: string;
+  tecnologias: string;
+  imagem?: { src: string; alt: string; largura: number; altura: number; cena: NomeCena };
+  link: { texto: string; para: string };
+}
+
+export const destaques: Projeto[] = [
+  {
+    nome: "Otaviano Transportes",
+    resumo:
+      "Site de uma transportadora. Os formulários de cotação e de rastreio montam um e-mail organizado para a equipe.",
+    papel: "Fiz o front-end e o visual dos e-mails. A API é do meu colega.",
+    tecnologias: "React, TypeScript, Laravel",
+    imagem: {
+      src: cotacao,
+      alt: "Formulário de cotação de frete da Otaviano Transportes, preenchido com dados de exemplo",
+      largura: 1100,
+      altura: 688,
+      cena: "otaviano",
+    },
+    link: { texto: "Ver o projeto", para: "/projetos/otaviano-transportes" },
+  },
+  {
+    nome: "SIGME",
+    resumo:
+      "Inscrições, sorteio de vagas e presença por QR Code no evento acadêmico do IFRJ. Antes, a comissão sorteava as vagas à mão.",
+    papel: "Fiz o front-end. Projeto final do curso técnico, em um time de três pessoas.",
+    tecnologias: "React, TypeScript, Laravel, PostgreSQL",
+    imagem: {
+      src: sigme,
+      alt: "Programação do evento no SIGME, com um botão para participar de cada atividade",
+      largura: 1100,
+      altura: 625,
+      cena: "sigme",
+    },
+    link: { texto: "Ver o projeto", para: "/projetos/sigme" },
+  },
+];
+
+export const outros: Projeto[] = [
+  {
+    nome: "Conexa",
+    resumo:
+      "Pesquisas com ex-alunos, para a universidade entender por que eles saem. Em andamento.",
+    papel: "Fiz o front-end. A API em .NET é dos meus colegas.",
+    tecnologias: "React, TypeScript, .NET 8",
+    link: { texto: "Ver o projeto", para: "/projetos/conexa" },
+  },
+  {
+    nome: "Estugram",
+    resumo:
+      "Curso de TypeScript e React que roda e testa o código no navegador. Em andamento, com 4 dos 30 tópicos prontos.",
+    papel: "Projeto individual.",
+    tecnologias: "React, TypeScript, Web Workers",
+    imagem: {
+      src: estugram,
+      alt: "Exercício do Estugram corrigido, com os quatro testes passando",
+      largura: 900,
+      altura: 563,
+      cena: "estugram",
+    },
+    link: { texto: "Ver o projeto", para: "/projetos/estugram" },
+  },
+  {
+    nome: "Kauaffè",
+    resumo:
+      "Autoatendimento para cafeteria: o cliente pede da mesa, e o painel controla pedidos e estoque.",
+    papel: "Projeto individual.",
+    tecnologias: "React, TypeScript, Firebase",
+    imagem: {
+      src: kauaffe,
+      alt: "Cardápio do Kauaffè, com um café esgotado",
+      largura: 1100,
+      altura: 688,
+      cena: "kauaffe",
+    },
+    link: { texto: "Ver o projeto", para: "/projetos/kauaffe" },
+  },
+];

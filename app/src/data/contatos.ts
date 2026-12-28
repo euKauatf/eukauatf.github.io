@@ -1,0 +1,8 @@
+export const contatos = {
+  email: "kauafvr1612@gmail.com",
+  telefone: { texto: "(24) 99849-6844", link: "tel:+5524998496844" },
+  cidade: "Barra Mansa, RJ",
+  github: "https://github.com/euKauatf",
+  linkedin: "https://www.linkedin.com/in/eukauatf",
+  instagram: "https://www.instagram.com/kauatf_/",
+};

@@ -1,35 +1,26 @@
-import { useEffect } from "react";
-import { Routes, Route } from "react-router-dom";
-
-// Pages
+import { createBrowserRouter } from "react-router-dom";
+import { Layout } from "../components/Layout";
 import Home from "../pages/Main";
-import Pessoal from "../pages/Pessoal";
 import Contato from "../pages/Contato";
 import NotFound from "../pages/NotFound";
+import ProjetoConexa from "../pages/ProjetoConexa";
+import ProjetoEstugram from "../pages/ProjetoEstugram";
+import ProjetoKauaffe from "../pages/ProjetoKauaffe";
+import ProjetoOtaviano from "../pages/ProjetoOtaviano";
+import ProjetoSigme from "../pages/ProjetoSigme";
 
-// Componente que executa o redirecionamento corretamente
-function RedirecionarCurriculo() {
-  useEffect(() => {
-    window.location.replace("/Curriculo-Kaua.pdf");
-  }, []);
-
-  return (
-    <div className="h-screen w-screen flex items-center justify-center bg-[#1a0f0a] text-[#dab39e] font-bold">
-      Abrindo currículo...
-    </div>
-  );
-}
-
-function AppRouter() {
-  return (
-    <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/pessoal" element={<Pessoal />} />
-      <Route path="/contato" element={<Contato />} />
-      <Route path="/curriculo" element={<RedirecionarCurriculo />} />
-      <Route path="*" element={<NotFound />} />
-    </Routes>
-  );
-}
-
-export default AppRouter;
+export const router = createBrowserRouter([
+  {
+    element: <Layout />,
+    children: [
+      { path: "/", element: <Home /> },
+      { path: "/projetos/otaviano-transportes", element: <ProjetoOtaviano /> },
+      { path: "/projetos/sigme", element: <ProjetoSigme /> },
+      { path: "/projetos/conexa", element: <ProjetoConexa /> },
+      { path: "/projetos/estugram", element: <ProjetoEstugram /> },
+      { path: "/projetos/kauaffe", element: <ProjetoKauaffe /> },
+      { path: "/contato", element: <Contato /> },
+      { path: "*", element: <NotFound /> },
+    ],
+  },
+]);

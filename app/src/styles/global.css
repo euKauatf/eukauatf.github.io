@@ -1,252 +1,90 @@
-@import url("https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&display=swap");
 @import "tailwindcss";
+@import "./movimento.css";
 
-/* TEXTO */
-.tangerine-bold {
-  font-family: "Tangerine", cursive;
-  font-weight: 1000;
-  font-style: normal;
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("/fontes/schibsted-grotesk.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
 }
 
-.geist-mono {
-  font-family: "Geist Mono", monospace;
-  font-optical-sizing: auto;
-  font-weight: 500;
-  font-style: normal;
+/* Mesmas cores do README do perfil no GitHub */
+@theme {
+  --font-sans: "Schibsted Grotesk", system-ui, sans-serif;
+  --color-creme: #f5e4d3;
+  --color-papel: #fffaf3;
+  --color-cafe: #45292b;
+  --color-canela: #6b4030;
+  --color-balcao: #8a5a3b;
+  --color-balcao-escuro: #734930;
+  --color-folha: #416e42;
+  --color-terracota: #b4503c;
 }
 
-.geist {
-  font-family: "Geist", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 500;
-  font-style: normal;
-}
-
-.header-title {
-  line-height: 1;
-}
-/* ------------------------ */
-
-/* CORES */
-html,
-body {
-  background-color: #f6e4d3;
-  overflow-x: hidden;
-}
-
-.color-special {
-  color: #452829;
-}
-
-.color-special-green {
-  /* color: #4f772d; */
-  color: #305212;
-}
-
-.bg-special {
-  background-color: #dab39e;
-}
-
-/* ------------------------ */
-
-/* BOTÕES */
-.btn {
-  border-color: #4a3732;
-  border-radius: var(--radius-sm);
-}
-
-.btn:hover {
-  background-color: #4a3732;
-  color: #fff;
-}
-
-.hover-scale-p:hover {
-  font-size: 1.02rem;
-}
-
-/* ------------------------ */
-
-/* ========================================= */
-/* BARRA DE ROLAGEM GLOBAL DO SITE           */
-/* ========================================= */
-
-/* Largura total da barra */
-::-webkit-scrollbar {
-  width: 12px;
-}
-
-/* O "trilho" (fundo por onde a barra corre) */
-::-webkit-scrollbar-track {
-  background: #fdf8f5; /* Mesma cor do fundo do seu site */
-}
-
-/* O "polegar" (a barrinha que você arrasta) */
-::-webkit-scrollbar-thumb {
-  background-color: #d29c73; /* O nosso laranja/bege escuro */
-  border-radius: 20px; /* Deixa as pontas bem redondinhas */
-
-  /* O truque de mestre: uma borda da mesma cor do fundo para 
-     fazer a barra parecer mais fina e "flutuar" no meio do trilho */
-  border: 3px solid #fdf8f5;
-}
-
-/* Efeito ao passar o mouse ou arrastar */
-::-webkit-scrollbar-thumb:hover {
-  background-color: #a36a42; /* Fica um tom mais escuro e quente */
-}
-
-/* ========================================= */
-/* ABOUT ME & CONTATO (Textura Tijolinhos)   */
-/* ========================================= */
-
-.other-bg {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  /*
-  padding-top: 80px;
-  margin-top: 60px;
-  */
-  padding-top: 80px;
-  padding-bottom: 100px;
-  position: relative;
-
-  /* IMPORTANTE: Remove qualquer fundo verde antigo e cria um contexto para a textura */
-  background: transparent;
-  z-index: 1;
-}
-
-/* O pseudo-elemento que guarda a textura */
-.other-bg::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-
-  /* SVG de tijolinhos 3D fofos: Cantos arredondados e sombrinha de leve */
-  background-image: url("data:image/svg+xml,%3Csvg width='80' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3C!-- Sombras --%3E%3Crect x='4' y='6' width='32' height='14' rx='4' fill='%23d29c73' fill-opacity='0.15'/%3E%3Crect x='44' y='6' width='32' height='14' rx='4' fill='%23d29c73' fill-opacity='0.15'/%3E%3Crect x='-16' y='26' width='32' height='14' rx='4' fill='%23d29c73' fill-opacity='0.15'/%3E%3Crect x='24' y='26' width='32' height='14' rx='4' fill='%23d29c73' fill-opacity='0.15'/%3E%3Crect x='64' y='26' width='32' height='14' rx='4' fill='%23d29c73' fill-opacity='0.15'/%3E%3C!-- Tijolos --%3E%3Crect x='4' y='4' width='32' height='14' rx='4' fill='%23fdf8f5' fill-opacity='0.6'/%3E%3Crect x='44' y='4' width='32' height='14' rx='4' fill='%23fdf8f5' fill-opacity='0.6'/%3E%3Crect x='-16' y='24' width='32' height='14' rx='4' fill='%23fdf8f5' fill-opacity='0.6'/%3E%3Crect x='24' y='24' width='32' height='14' rx='4' fill='%23fdf8f5' fill-opacity='0.6'/%3E%3Crect x='64' y='24' width='32' height='14' rx='4' fill='%23fdf8f5' fill-opacity='0.6'/%3E%3C/svg%3E");
-
-  /* Deixei o background-size um pouco maior para a parede não ficar muito lotada visualmente */
-  background-size: 100px 50px;
-
-  /* Máscara que cria o degradê invisível no topo e no rodapé */
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    black 80px,
-    black calc(100% - 80px),
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    black 80px,
-    black calc(100% - 80px),
-    transparent 100%
-  );
-
-  /* Animação suave de Fade-In */
-  opacity: 0;
-  animation: fadeInTexture 2s ease-in-out forwards;
-}
-
-@keyframes fadeInTexture {
-  0% {
-    opacity: 0;
+@layer base {
+  html {
+    background: var(--color-cafe);
+    /* Espaço para a xícara não ficar na frente do que recebe o foco */
+    scroll-padding-bottom: 5rem;
   }
-  100% {
-    /* Mudei para 1 porque a própria cor do SVG já tem transparência (fill-opacity). Fica perfeito! */
-    opacity: 1;
+
+  body {
+    background: var(--color-papel);
+    color: var(--color-cafe);
   }
-}
 
-/* ========================================= */
-/* ANIMAÇÃO DA PLACA GIRATÓRIA (MADEIRA)     */
-/* ========================================= */
+  :focus-visible {
+    outline: 3px solid var(--color-terracota);
+    outline-offset: 3px;
+  }
 
-.sign-container {
-  perspective: 1000px;
-  width: 260px;
-  height: 120px;
-  cursor: pointer;
-  position: relative;
-  z-index: 10;
-  /* Remove o flash azul de toque no celular */
-  -webkit-tap-highlight-color: transparent;
-}
+  /* Áreas que recebem o foco pelo código, ao trocar de página ou de seção */
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
 
-/* A cordinha */
-.sign-string {
-  position: absolute;
-  top: -30px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 140px;
-  height: 40px;
-  border: 4px solid #4a3732;
-  border-bottom: none;
-  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-  z-index: -1;
-}
+  /* O fio de café passa sobre o fundo das seções e por trás do conteúdo */
+  .trilha > section > * {
+    position: relative;
+    z-index: 1;
+  }
 
-/* O motor do giro 3D */
-.sign-flipper {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
-  transform-style: preserve-3d;
-}
+  /* A página que termina no balcão não tem café acima do rodapé */
+  main:has([data-balcao]) ~ footer .cafe-no-rodape {
+    display: none;
+  }
 
-.sign-flipper.flipped {
-  transform: rotateY(180deg);
-}
+  /* Barra de rolagem: um grão comprido descendo pela página */
+  @media (pointer: fine) {
+    ::-webkit-scrollbar {
+      width: 16px;
+      height: 16px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--color-creme);
+    }
+    ::-webkit-scrollbar-thumb {
+      min-height: 64px;
+      border: 3px solid var(--color-creme);
+      border-radius: 99px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 44'%3E%3Cpath d='M4 2c5 13-5 27 0 40' fill='none' stroke='%23f5e4d3' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E")
+        center / 8px 44px no-repeat padding-box var(--color-balcao);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: var(--color-canela);
+    }
+    ::-webkit-scrollbar-thumb:active {
+      background-color: var(--color-cafe);
+    }
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-color: var(--color-balcao) var(--color-creme);
+    }
+  }
 
-/* Os lados da placa com textura de madeira */
-.sign-face {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  border: 4px solid #2c1a12;
-  border-radius: 12px;
-
-  /* Textura de Madeira */
-  background-color: #d29c73;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent,
-    transparent 24px,
-    #c48b5e 24px,
-    #c48b5e 28px
-  );
-
-  /* Efeito de 3D/Sombra na madeira */
-  box-shadow:
-    inset -4px -4px 0px 0px rgba(0, 0, 0, 0.2),
-    inset 4px 4px 0px 0px rgba(255, 255, 255, 0.3),
-    0 15px 30px rgba(0, 0, 0, 0.6);
-}
-
-/* Efeito entalhado nas letras */
-.sign-face span {
-  text-shadow:
-    1px 1px 0px rgba(255, 255, 255, 0.2),
-    -1px -1px 0px rgba(0, 0, 0, 0.2);
-}
-
-/* LADO FRENTE (Fechado) */
-.sign-front {
-  color: #6e2c2c;
-}
-
-/* LADO VERSO (Aberto) */
-.sign-back {
-  color: #36592a;
-  transform: rotateY(180deg);
+  ::selection {
+    background: var(--color-cafe);
+    color: var(--color-papel);
+  }
 }

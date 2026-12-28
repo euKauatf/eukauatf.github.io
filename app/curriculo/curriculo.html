@@ -1,0 +1,229 @@
+<!doctype html>
+<!--
+  Fonte do currículo. Para atualizar: edite este arquivo, abra no Edge ou no Chrome,
+  aperte Ctrl+P, escolha "Salvar como PDF" e grave em app/public/Curriculo-Kaua.pdf.
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Currículo de Kauã Fernandes</title>
+    <meta name="author" content="Kauã Fernandes" />
+    <style>
+      @page {
+        size: A4;
+        margin: 12mm 16mm;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        max-width: 178mm;
+        margin: 0 auto;
+        color: #2f1c1d;
+        font:
+          10pt/1.4 "Segoe UI",
+          Arial,
+          sans-serif;
+        print-color-adjust: exact;
+      }
+      a {
+        color: inherit;
+        text-decoration-color: #b08d78;
+        text-underline-offset: 2px;
+      }
+      header {
+        border-bottom: 2.5pt solid #8a5a3b;
+        padding-bottom: 7pt;
+      }
+      h1 {
+        font-size: 25pt;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        color: #45292b;
+      }
+      .cargo {
+        margin-top: 2pt;
+        font-size: 12pt;
+        color: #6b4030;
+      }
+      address {
+        margin-top: 6pt;
+        font-style: normal;
+      }
+      address > p > * + * {
+        margin-left: 12pt;
+      }
+      h2 {
+        margin: 9pt 0 3pt;
+        font-size: 12.5pt;
+        line-height: 1.2;
+        color: #8a4a2c;
+      }
+      .item {
+        margin-top: 5pt;
+        break-inside: avoid;
+      }
+      h3 {
+        font-size: 10.5pt;
+      }
+      /* A data fica na mesma linha do título, para os sistemas de seleção lerem os dois juntos */
+      h3 span {
+        margin-left: 6pt;
+        font-weight: 400;
+        color: #6b4030;
+      }
+      ul {
+        padding-left: 11pt;
+      }
+      li::marker {
+        color: #8a5a3b;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Kauã Fernandes</h1>
+      <p class="cargo">Desenvolvedor full stack, com React, TypeScript e C#/.NET</p>
+      <address>
+        <p>
+          <span>Barra Mansa, RJ</span>
+          <a href="tel:+5524998496844">(24) 99849-6844</a>
+          <a href="mailto:kauafvr1612@gmail.com">kauafvr1612@gmail.com</a>
+        </p>
+        <p>
+          <a href="https://kauaportfs.vercel.app">kauaportfs.vercel.app</a>
+          <a href="https://www.linkedin.com/in/eukauatf">linkedin.com/in/eukauatf</a>
+          <a href="https://github.com/euKauatf">github.com/euKauatf</a>
+        </p>
+      </address>
+    </header>
+
+    <section>
+      <h2>Resumo</h2>
+      <p>
+        Estudo Engenharia de Software na UGB e faço estágio como desenvolvedor de software na
+        própria universidade. No estágio, trabalho com C#, ASP.NET Core e Entity Framework Core. Nos
+        projetos, faço principalmente front-end em React e TypeScript, inclusive para cliente real.
+        Procuro vaga de estágio ou júnior.
+      </p>
+    </section>
+
+    <section>
+      <h2>Experiência</h2>
+      <div class="item">
+        <h3>Desenvolvedor de Software (estágio), UGB <span>Desde outubro de 2026</span></h3>
+        <ul>
+          <li>Desenvolvimento com C#, ASP.NET Core e Entity Framework Core.</li>
+          <li>Acessibilidade dos temas do Moodle da universidade.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projetos</h2>
+      <div class="item">
+        <h3>
+          <a href="https://kauaportfs.vercel.app/projetos/otaviano-transportes"
+            >Otaviano Transportes</a
+          >, site de uma transportadora <span>Janeiro a março de 2026</span>
+        </h3>
+        <ul>
+          <li>Cliente real, em dupla. Fiz o front-end e o visual dos e-mails.</li>
+          <li>Formulários de cotação e de rastreio, com máscara e checagem de CEP, CPF e CNPJ.</li>
+          <li>React, TypeScript e Tailwind CSS. A API em Laravel é do meu colega.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <h3>
+          <a href="https://kauaportfs.vercel.app/projetos/conexa">Conexa</a>, pesquisas com
+          ex-alunos de uma universidade <span>Desde dezembro de 2026</span>
+        </h3>
+        <ul>
+          <li>Fiz o front-end: painel da equipe, página de resposta e resultados com gráficos.</li>
+          <li>
+            Os resultados de grupos com menos de cinco respostas ficam ocultos, para manter o
+            anonimato.
+          </li>
+          <li>React, TypeScript e Tailwind CSS. A API em .NET 8 é dos meus colegas.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <h3>
+          <a href="https://kauaportfs.vercel.app/projetos/sigme">SIGME</a>, inscrições e sorteio de
+          vagas do evento acadêmico do IFRJ <span>Junho a novembro de 2025</span>
+        </h3>
+        <ul>
+          <li>Projeto final do curso técnico, em um time de três pessoas. Fiz o front-end.</li>
+          <li>
+            Programação com filtros, inscrição nas atividades, cadastro de eventos e modo escuro.
+          </li>
+          <li>React, TypeScript e Tailwind CSS. A API em Laravel é dos meus colegas.</li>
+        </ul>
+      </div>
+      <div class="item">
+        <h3>
+          <a href="https://kauaportfs.vercel.app/projetos/estugram">Estugram</a>, curso de
+          TypeScript e React <span>Desde dezembro de 2026</span>
+        </h3>
+        <ul>
+          <li>
+            Projeto individual. O código roda no navegador, em Web Workers, e é corrigido por
+            testes.
+          </li>
+        </ul>
+      </div>
+      <div class="item">
+        <h3>
+          <a href="https://kauaportfs.vercel.app/projetos/kauaffe">Kauaffè</a>, autoatendimento para
+          cafeteria <span>Junho de 2026</span>
+        </h3>
+        <ul>
+          <li>
+            Projeto individual, com carrinho, login e painel de pedidos e estoque. React, TypeScript
+            e Firebase.
+          </li>
+        </ul>
+      </div>
+      <div class="item">
+        <h3>Outros, em C#</h3>
+        <ul>
+          <li>
+            <a href="https://github.com/euKauatf/EstudosCSharp/tree/main/api"
+              >API de login e progresso</a
+            >
+            do meu site de estudos, com ASP.NET Core e Entity Framework Core.
+          </li>
+          <li>
+            <a href="https://github.com/euKauatf/AutomatizacaoCombosChigau">Contador de combos</a>
+            do restaurante da minha família, em Windows Forms (em andamento).
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Formação</h2>
+      <h3>Engenharia de Software, UGB <span>2026.1 a 2029.2 (previsão)</span></h3>
+      <h3>Técnico em Informática, IFRJ <span>2023 a 2025</span></h3>
+    </section>
+
+    <section>
+      <h2>Tecnologias</h2>
+      <p><strong>Front-end:</strong> React, TypeScript, JavaScript, HTML, CSS, Tailwind CSS</p>
+      <p><strong>Back-end:</strong> C#, ASP.NET Core, Entity Framework Core</p>
+      <p><strong>Outras:</strong> Python, Firebase, Git, GitHub</p>
+    </section>
+
+    <section>
+      <h2>Idioma e reconhecimentos</h2>
+      <p><strong>Inglês:</strong> B1 (intermediário)</p>
+      <p>
+        <strong>OBMEP 2022:</strong> medalha de prata na olimpíada de matemática das escolas
+        públicas
+      </p>
+      <p><strong>Olimpíada de matemática do IFRJ, 2023:</strong> primeiro lugar</p>
+    </section>
+  </body>
+</html>

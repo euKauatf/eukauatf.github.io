@@ -1,0 +1,65 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { Grao } from "./cafe/Grao";
+import { LinkSecao } from "./LinkSecao";
+
+const estiloLink = "flex min-h-11 items-center font-medium";
+
+export function Cabecalho() {
+  const [aberto, setAberto] = useState(false);
+  const fechar = () => setAberto(false);
+
+  return (
+    <header
+      className="relative z-20 bg-creme"
+      onKeyDown={(evento) => evento.key === "Escape" && fechar()}
+    >
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between px-5 sm:px-8">
+        <Link to="/" className="flex items-center gap-2 py-5 text-lg font-bold">
+          <Grao className="h-6" />
+          Kauã Fernandes
+        </Link>
+
+        <button
+          type="button"
+          className="-mr-3 min-h-11 px-3 font-semibold md:hidden"
+          aria-expanded={aberto}
+          aria-controls="menu"
+          onClick={() => setAberto(!aberto)}
+        >
+          {aberto ? "Fechar" : "Menu"}
+        </button>
+
+        <nav
+          id="menu"
+          aria-label="Principal"
+          data-aberto={aberto}
+          className="menu w-full md:w-auto"
+        >
+          <ul className="flex flex-col overflow-hidden px-5 sm:px-8 md:px-0 md:flex-row md:gap-8 md:overflow-visible">
+            <li>
+              <LinkSecao secao="projetos" onClick={fechar} className={estiloLink}>
+                <span className="traco">Projetos</span>
+              </LinkSecao>
+            </li>
+            <li>
+              <LinkSecao secao="sobre" onClick={fechar} className={estiloLink}>
+                <span className="traco">Sobre</span>
+              </LinkSecao>
+            </li>
+            <li>
+              <Link to="/contato" onClick={fechar} className={estiloLink}>
+                <span className="traco">Contato</span>
+              </Link>
+            </li>
+            <li>
+              <a href="/Curriculo-Kaua.pdf" className={estiloLink}>
+                <span className="traco">Currículo</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+  );
+}

@@ -1,8 +1,11 @@
 {
-  "rewrites": [
+  "redirects": [
+    { "source": "/curriculo", "destination": "/Curriculo-Kaua.pdf", "permanent": false }
+  ],
+  "headers": [
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/(assets|fontes)/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     }
   ]
 }
