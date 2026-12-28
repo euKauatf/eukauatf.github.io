@@ -94,10 +94,10 @@ export default function ProjetoSigme() {
           <div className="overflow-hidden rounded-xl border-8 border-creme sm:border-[12px]">
             <img
               src={modoEscuro}
-              width={792}
-              height={450}
+              width={1100}
+              height={625}
               loading="lazy"
-              alt="Página inicial do SIGME no modo escuro, com os sorteios e as atividades do aluno"
+              alt="Programação do SIGME no modo escuro, com uma vaga garantida e um sorteio pendente, em dados de exemplo"
               className="block h-auto w-full"
             />
           </div>

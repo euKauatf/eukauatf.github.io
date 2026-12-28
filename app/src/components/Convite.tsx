@@ -34,6 +34,9 @@ export function Convite() {
           <a href={`mailto:${contatos.email}`} className="flex min-h-12 items-center font-semibold">
             <span className="traco traco-fixo">{contatos.email}</span>
           </a>
+          <a href={contatos.whatsapp} className="flex min-h-12 items-center font-semibold">
+            <span className="traco traco-fixo">WhatsApp</span>
+          </a>
         </div>
       </div>
     </section>

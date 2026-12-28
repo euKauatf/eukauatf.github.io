@@ -72,6 +72,12 @@ export default function Contato() {
           </Linha>
           <Linha rotulo="Telefone">
             <LinkContato href={contatos.telefone.link}>{contatos.telefone.texto}</LinkContato>
+            <a
+              href={contatos.whatsapp}
+              className="botao flex min-h-11 items-center rounded-lg bg-papel px-4 text-base hover:bg-white"
+            >
+              Chamar no WhatsApp
+            </a>
           </Linha>
           <Linha rotulo="LinkedIn">
             <LinkContato href={contatos.linkedin}>eukauatf</LinkContato>

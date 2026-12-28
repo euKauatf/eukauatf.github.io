@@ -55,6 +55,13 @@ export const paginas = {
     previa: "conexa.jpg",
     previaAlt: "Desenho de um envelope e de uma folha de resultados",
   },
+  "/projetos/estudos-csharp": {
+    titulo: "Estudos C#, projeto de Kauã Fernandes",
+    descricao:
+      "API em C# e ASP.NET Core com login e progresso, para um site de estudos em React. Projeto individual.",
+    previa: "estudos-csharp.jpg",
+    previaAlt: "Página inicial do site de estudos de C#",
+  },
   "/projetos/estugram": {
     titulo: "Estugram, projeto de Kauã Fernandes",
     descricao:

@@ -43,10 +43,10 @@ export function Sobre() {
           <div className="moldura w-full max-w-72 overflow-hidden rounded-xl border-8 border-papel sm:border-[12px] lg:max-w-96 lg:justify-self-end">
             <img
               src={foto}
-              width={870}
-              height={870}
+              width={324}
+              height={339}
               loading="lazy"
-              alt="Kauã Fernandes, de óculos e camisa polo clara, olhando para o lado"
+              alt="Kauã Fernandes, de camisa polo clara, sorrindo"
               className="afasta block h-auto w-full"
             />
           </div>

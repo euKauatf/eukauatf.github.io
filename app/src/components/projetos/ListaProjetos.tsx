@@ -63,7 +63,7 @@ function Linha({ projeto }: { projeto: Projeto }) {
       className="grid items-center gap-x-8 gap-y-5 border-t-2 border-creme py-8 sm:grid-cols-[15rem_1fr] lg:grid-cols-[18rem_1fr_auto]"
     >
       <div className="miniatura">
-        <Tela para={link.para} cena={imagem?.cena} className="rounded-lg bg-creme">
+        <Tela para={link.para} cena={imagem?.cena} className="rounded-lg border-4 border-creme bg-creme">
           {imagem ? (
             <Imagem {...imagem} />
           ) : (
@@ -120,14 +120,7 @@ export function ListaProjetos() {
         >
           contador de combos
         </a>{" "}
-        para o restaurante de sushi da família, em andamento, e a{" "}
-        <a
-          className="font-semibold text-cafe underline underline-offset-4"
-          href="https://github.com/euKauatf/EstudosCSharp/tree/main/api"
-        >
-          API de login e progresso
-        </a>{" "}
-        do meu site de estudos, em ASP.NET Core.
+        para o restaurante de sushi da família, em andamento.
         </p>
         <p className="mt-4 text-canela">
           Este site também é um projeto:{" "}

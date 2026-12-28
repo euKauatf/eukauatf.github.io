@@ -1,5 +1,6 @@
 import cotacao from "@/assets/images/projetos/otaviano-cotacao.webp";
 import sigme from "@/assets/images/projetos/sigme.webp";
+import estudos from "@/assets/images/projetos/estudos-csharp.webp";
 import estugram from "@/assets/images/projetos/estugram-exercicio.webp";
 import kauaffe from "@/assets/images/projetos/kauaffe-cardapio.webp";
 import type { NomeCena } from "./cenas";
@@ -9,7 +10,7 @@ export interface Projeto {
   resumo: string;
   papel: string;
   tecnologias: string;
-  imagem?: { src: string; alt: string; largura: number; altura: number; cena: NomeCena };
+  imagem?: { src: string; alt: string; largura: number; altura: number; cena?: NomeCena };
   link: { texto: string; para: string };
 }
 
@@ -47,6 +48,20 @@ export const destaques: Projeto[] = [
 ];
 
 export const outros: Projeto[] = [
+  {
+    nome: "Estudos C#",
+    resumo:
+      "Site de estudos com uma API que cuida do login e guarda o progresso de cada pessoa.",
+    papel: "Projeto individual, da API ao site.",
+    tecnologias: "C#, ASP.NET Core, EF Core, React",
+    imagem: {
+      src: estudos,
+      alt: "Página inicial do site de estudos, com os 14 dias do plano e a próxima lição",
+      largura: 1100,
+      altura: 688,
+    },
+    link: { texto: "Ver o projeto", para: "/projetos/estudos-csharp" },
+  },
   {
     nome: "Conexa",
     resumo:
