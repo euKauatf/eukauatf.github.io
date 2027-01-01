@@ -84,8 +84,8 @@ export default function ProjetoEstudosCSharp() {
           </TituloSecao>
           <p className="mt-5 mb-10 max-w-[40rem] text-lg leading-relaxed">
             {t(
-              "Ela guarda o resultado de uma conta demorada, que não dá para desfazer. Guarde a mesma senha duas vezes: o sal, um trecho sorteado, muda, e o resultado muda inteiro. Depois de dez tentativas de entrar em um minuto, ela recusa as próximas.",
-              "It stores the result of a slow calculation that can't be undone. Save the same password twice: the salt, a random piece, changes, and the whole result changes with it. After ten login attempts in a minute, it refuses the next ones.",
+              "Ela guarda o resultado de uma conta demorada, que não dá para desfazer. Guarde a mesma senha duas vezes: o sal, um trecho sorteado, muda, e o resultado muda inteiro. Depois de dez tentativas em um minuto na mesma conta, ela recusa as próximas.",
+              "It stores the result of a slow calculation that can't be undone. Save the same password twice: the salt, a random piece, changes, and the whole result changes with it. After ten attempts in a minute on the same account, it refuses the next ones.",
             )}
           </p>
           <DemoSenha />
@@ -130,8 +130,8 @@ export default function ProjetoEstudosCSharp() {
         <FimProjeto titulo={t("O que falta", "What's left")}>
           <p>
             {t(
-              "Publicar o site e escrever testes automatizados. Também quero corrigir o limite de tentativas: ele confia em um cabeçalho do pedido que pode ser inventado.",
-              "Publish the site and write automated tests. I also want to fix the attempt limit: it trusts a request header that can be faked.",
+              "Publicar o site. O limite de tentativas já passou por uma correção: ele confiava em um cabeçalho do pedido que pode ser inventado. Agora conta por conta, e um teste automatizado confere isso.",
+              "Publish the site. The attempt limit has already been fixed: it used to trust a request header that can be faked. Now it counts per account, and an automated test checks that.",
             )}
           </p>
         </FimProjeto>
