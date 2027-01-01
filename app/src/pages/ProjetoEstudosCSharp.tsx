@@ -33,9 +33,15 @@ export default function ProjetoEstudosCSharp() {
           altura: 688,
         }}
       >
-        <BotaoProjeto href="https://github.com/euKauatf/EstudosCSharp">
-          {t("Ver o código", "See the code")}
+        <BotaoProjeto href="https://estudoscsharp.onrender.com">
+          {t("Abrir o site", "Open the site")}
         </BotaoProjeto>
+        <a
+          href="https://github.com/euKauatf/EstudosCSharp"
+          className="flex min-h-12 items-center font-semibold"
+        >
+          <span className="traco traco-fixo">{t("Ver o código", "See the code")}</span>
+        </a>
       </TopoProjeto>
 
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
@@ -55,8 +61,8 @@ export default function ProjetoEstudosCSharp() {
             </p>
             <p className="mt-4 text-lg leading-relaxed">
               {t(
-                "Cada pessoa entra com o próprio login e encontra o que já marcou. Essa parte é a API em C#.",
-                "Each person logs in and finds what they've already checked off. That part is the C# API.",
+                "Cada pessoa entra com o próprio login e encontra o que já marcou. Essa parte é a API em C#. Para conhecer, use o botão “Entrar como visitante”.",
+                "Each person logs in and finds what they've already checked off. That part is the C# API. To look around, use the “Entrar como visitante” (guest) button.",
               )}
             </p>
           </div>
@@ -65,7 +71,7 @@ export default function ProjetoEstudosCSharp() {
               [t("Minha parte", "My part"), t("Projeto individual", "Solo project")],
               [
                 t("Situação", "Status"),
-                t("Roda no computador, ainda não publicado", "Runs locally, not published yet"),
+                t("No ar, com conta de visitante", "Live, with a guest account"),
               ],
               [t("Período", "Period"), t("Novembro de 2026", "November 2026")],
               [
@@ -127,11 +133,11 @@ export default function ProjetoEstudosCSharp() {
           </ul>
         </section>
 
-        <FimProjeto titulo={t("O que falta", "What's left")}>
+        <FimProjeto titulo={t("O que mudou e o que falta", "What changed and what's left")}>
           <p>
             {t(
-              "Publicar o site. O limite de tentativas já passou por uma correção: ele confiava em um cabeçalho do pedido que pode ser inventado. Agora conta por conta, e um teste automatizado confere isso.",
-              "Publish the site. The attempt limit has already been fixed: it used to trust a request header that can be faked. Now it counts per account, and an automated test checks that.",
+              "O limite de tentativas confiava em um cabeçalho do pedido que pode ser inventado. Agora conta por conta, e um teste automatizado confere isso. Falta igualar o tempo de resposta: um login que não existe é recusado mais rápido do que uma senha errada.",
+              "The attempt limit used to trust a request header that can be faked. Now it counts per account, and an automated test checks that. Next, I want to even out the response time: a login that doesn't exist is refused faster than a wrong password.",
             )}
           </p>
         </FimProjeto>
