@@ -67,8 +67,8 @@ export default function Contato() {
         </h1>
         <p className="mt-5 max-w-[34rem] text-lg leading-relaxed">
           {t(
-            "Procuro vaga de estágio ou júnior e também faço freelas. Monte o pedido aqui embaixo ou use o contato que preferir.",
-            "I'm looking for an internship or a junior position, and I also do freelance work. Put your order together below or use whichever contact you prefer.",
+            "Faço freelas e procuro vaga de desenvolvedor júnior. Monte o pedido aqui embaixo ou use o contato que preferir.",
+            "I do freelance work and I'm looking for a junior developer position. Put your order together below or use whichever contact you prefer.",
           )}
         </p>
         <dl className="mt-10 mb-12 gap-x-14 border-b-2 border-balcao/25 lg:mb-16 lg:grid lg:grid-cols-2">

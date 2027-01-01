@@ -53,8 +53,8 @@ export default function ProjetoSigme() {
             </p>
             <p className="mt-4 text-lg leading-relaxed">
               {t(
-                "O SIGME juntou tudo em um sistema, feito para essa comissão como projeto final do nosso curso técnico.",
-                "SIGME brought everything into one system, made for that committee as the final project of our technical course.",
+                "O SIGME juntou tudo em um sistema, feito para essa comissão como projeto final do nosso curso técnico. O IFRJ já usou o SIGME com cerca de 340 alunos.",
+                "SIGME brought everything into one system, made for that committee as the final project of our technical course. IFRJ has used SIGME with about 340 students.",
               )}
             </p>
           </div>

@@ -39,8 +39,8 @@ export const paginas = {
     en: "/en/contact",
     titulo: ["Contato de Kauã Fernandes", "Contact Kauã Fernandes"],
     descricao: [
-      "Fale com Kauã Fernandes sobre vagas de estágio ou júnior e projetos freelance: e-mail, telefone, LinkedIn e formulário.",
-      "Talk to Kauã Fernandes about internships, junior positions and freelance projects: email, phone, LinkedIn and a contact form.",
+      "Fale com Kauã Fernandes sobre projetos freelance e vagas júnior: e-mail, telefone, LinkedIn e formulário.",
+      "Talk to Kauã Fernandes about freelance projects and junior positions: email, phone, LinkedIn and a contact form.",
     ],
     ...inicio,
   },

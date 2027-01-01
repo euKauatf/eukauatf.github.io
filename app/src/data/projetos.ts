@@ -43,8 +43,8 @@ export const destaques: Projeto[] = [
   {
     nome: "SIGME",
     resumo: [
-      "Inscrições, sorteio de vagas e presença por QR Code no evento acadêmico do IFRJ. Antes, a comissão sorteava as vagas à mão.",
-      "Sign-ups, a draw for spots and QR code attendance for the academic event at my school, IFRJ. Before it, the committee drew the spots by hand.",
+      "Inscrições, sorteio de vagas e presença por QR Code no evento acadêmico do IFRJ, que já usou o sistema com cerca de 340 alunos. Antes, a comissão sorteava as vagas à mão.",
+      "Sign-ups, a draw for spots and QR code attendance for the academic event at my school, IFRJ, which has used it with about 340 students. Before it, the committee drew the spots by hand.",
     ],
     papel: [
       "Fiz o front-end. Projeto final do curso técnico, com seis pessoas na equipe e três no código.",

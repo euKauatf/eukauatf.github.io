@@ -24,8 +24,8 @@ export function Convite() {
       <div className="lg:pt-1.5">
         <p className="max-w-[38rem] text-lg leading-relaxed">
           {t(
-            "Procuro vaga de estágio ou júnior. Também faço freelas: sites de empresa, páginas de divulgação e sistemas sob medida para pequenos negócios.",
-            "I'm looking for an internship or a junior position. I also do freelance work: company websites, landing pages and custom systems for small businesses.",
+            "Faço freelas: sites de empresa, páginas de divulgação e sistemas sob medida para pequenos negócios. Também procuro vaga de desenvolvedor júnior.",
+            "I do freelance work: company websites, landing pages and custom systems for small businesses. I'm also looking for a junior developer position.",
           )}
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">

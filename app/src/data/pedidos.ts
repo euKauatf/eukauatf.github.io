@@ -9,7 +9,7 @@ export interface Pedido {
 
 export const pedidos: Pedido[] = [
   {
-    nome: ["Vaga de estágio ou júnior", "Internship or junior job"],
+    nome: ["Vaga júnior", "Junior job"],
     dica: [
       "Ajuda saber a empresa, se é presencial ou remoto e o link da vaga.",
       "It helps to know the company, whether it's on-site or remote, and the job link.",
